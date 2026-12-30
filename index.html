@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alina Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300&family=Pinyon+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, girly, modern: a scanned scrapbook page, not a website template
+   IDEA photocopied paper: canvas weave, fold creases, halftone prints, tape and clips, typewriter and pencil
+   PICTURE a draggable collage of xeroxed prints over a darker strip of vertical text
+   COLOUR no hue at all: paper grey, ink, three greys for prints; images turn to colour only on hover
+   TYPE Inter Tight 300 (slick) + Pinyon Script (dotted and outlined) + Courier Prime italic + Reenie Beanie
+   LAYOUT free collage on laptop; on phone, name, script, intro then a two-up grid of prints */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1b1b);--paper:light-dark(#ffffff,#262626);--ink:light-dark(#1c1c1c,#e6e6e5);--soft:light-dark(#6a6a69,#9b9b9a);--peri:var(--ink);--blue:light-dark(#f1f1f0,#2a2a2a);--line:light-dark(#cfcfcd,#3a3a3a);--p1:light-dark(#d2d2d0,#3c3c3c);--p2:light-dark(#c2c2c0,#333);--p3:light-dark(#dededc,#444);--p4:light-dark(#b6b6b4,#2e2e2e);--crease:light-dark(rgba(0,0,0,.05),rgba(0,0,0,.35));--hi:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:300 16px/1.6 "Inter Tight",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;background:var(--bg)}
+.type{font-family:"Courier Prime",ui-monospace,monospace;font-style:italic;font-weight:400;letter-spacing:.01em}
+.outline{color:transparent;-webkit-text-stroke:1.1px var(--ink)}
+.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;translate:-50% 0;rotate:-4deg;z-index:2;background:light-dark(rgba(225,225,222,.75),rgba(90,90,90,.6));clip-path:polygon(2% 0,98% 4%,100% 22%,97% 40%,100% 60%,97% 80%,99% 100%,1% 96%,3% 76%,0 55%,3% 35%,0 15%);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--peri);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--peri);line-height:1}
+.hand{font-family:"Reenie Beanie",cursive;font-size:24px;line-height:1;color:var(--ink)}
+.small{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="clip" viewBox="0 0 22 46"><path d="M7 8v26a5.5 5.5 0 0 0 11 0V7a4.5 4.5 0 0 0-9 0v24a2.2 2.2 0 0 0 4.4 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="flw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="6.5" rx="3" ry="4.5"/><ellipse cx="12" cy="17.5" rx="3" ry="4.5"/><ellipse cx="6.5" cy="12" rx="4.5" ry="3"/><ellipse cx="17.5" cy="12" rx="4.5" ry="3"/><circle cx="12" cy="12" r="1.6"/></g></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 100 50"><path d="M4 40C26 12 58 6 92 20M80 10l12 10-14 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:14px}
+.sig{font-size:34px;text-decoration:none;color:var(--ink)}
+.top{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}
+.tabs{display:flex;gap:4px 22px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;font-size:16px;font-weight:400;letter-spacing:-.01em}
+.tabs svg{width:10px;height:10px;color:var(--peri);opacity:0;transition:opacity .2s}
+.tabs a[aria-current=page] svg{opacity:1}
+.tabs a:hover{color:var(--peri)}
+@media(max-width:600px){.tabs{gap:0 14px}.sig{font-size:28px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="sig script" href="#home">Alina Park</a>
+  <nav aria-label="Main"><ul class="tabs">
+    <li><a href="#home"><svg><use href="#star"/></svg>home</a></li>
+    <li><a href="#portfolio"><svg><use href="#star"/></svg>portfolio</a></li>
+    <li><a href="#works"><svg><use href="#star"/></svg>projects</a></li>
+    <li><a href="#about"><svg><use href="#star"/></svg>about me</a></li>
+  </ul></nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.fl{position:absolute;width:26px;height:26px;color:var(--soft);pointer-events:none;z-index:2}
+@media(max-width:600px){.fl.dk{display:none}}
+.ph{--t:var(--p1);position:relative;display:block;overflow:hidden;aspect-ratio:var(--ar,3/4);background:radial-gradient(ellipse at 38% 32%,rgba(255,255,255,.38),transparent 62%),radial-gradient(circle,rgba(0,0,0,.2) .9px,transparent 1.3px) 0 0/4px 4px,linear-gradient(170deg,transparent 40%,rgba(0,0,0,.14)),var(--t);}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 5px);pointer-events:none}
+.ph::after{content:attr(data-label);position:absolute;left:10px;bottom:8px;font:italic 400 13px "Courier Prime",ui-monospace,monospace;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s}
+.ph:hover img,.ph:hover video{filter:none}
+.t2{--t:var(--p2)}.t3{--t:var(--p3)}.t4{--t:var(--p4)}
+.print{background:none;padding:0;box-shadow:none}
+.print .ph{mix-blend-mode:multiply}
+.clip{position:absolute;top:-22px;left:22%;width:18px;height:40px;color:var(--soft);z-index:2}
+.piece{display:block;text-decoration:none;color:inherit;position:relative}
+.piece .hand{display:block;margin-top:6px;white-space:nowrap}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font-size:12px;font-weight:400;margin-right:6px;vertical-align:2px}
+@media(min-width:900px){.drag{touch-action:none;cursor:grab}.drag:active{cursor:grabbing}}
+.fr{display:grid;justify-items:center;gap:6px;padding:26px 14px 10px;background:light-dark(rgba(222,222,220,.8),rgba(58,58,58,.78));text-decoration:none;color:var(--ink);position:relative;z-index:2;transition:background .25s}
+.fr:hover{background:light-dark(rgba(210,210,208,.92),rgba(70,70,70,.9))}
+.fr>.num{position:absolute;top:7px;left:7px;margin:0}
+.fr .ph{width:78%}
+.mapw .ph{width:88%}.mapw .ph img{filter:none}.mapw .lb{text-align:center}
+.fr .lb{font-size:15px;font-weight:400;letter-spacing:-.01em;line-height:1.2;text-align:center}
+.xo{container-type:inline-size}
+.xo-in{position:relative;height:calc(var(--h)*1cqw)}
+.xo-img{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw);height:calc(var(--hh)*1cqw);overflow:hidden;z-index:1}
+.xo-img>.ph{position:absolute;inset:0;aspect-ratio:auto}
+.xo-t{position:absolute;left:calc(var(--tx)*1cqw);top:calc(var(--ty)*1cqw);font:400 calc(var(--fs)*1cqw)/1 "Pinyon Script",cursive;white-space:nowrap;rotate:var(--r);transform-origin:0 0;color:var(--ink);pointer-events:none}
+.xo-t.in{left:calc((var(--tx) - var(--x))*1cqw);top:calc((var(--ty) - var(--y))*1cqw);color:transparent;-webkit-text-stroke:1.3px #fff;z-index:3}
+.xo-ex{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw);z-index:4}
+.lace::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;z-index:2;background:radial-gradient(circle at 50% 0,var(--paper) 7px,transparent 7.6px) 0 0/18px 14px repeat-x,radial-gradient(circle,var(--paper) 1.8px,transparent 2.3px) 9px 11px/18px 9px repeat-x,linear-gradient(var(--paper),var(--paper)) 0 0/100% 4px no-repeat}
+</style>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<style>
+.ticker{overflow:hidden;border-block:1px solid var(--line);padding-block:9px;user-select:none}
+.ticker-tr{display:flex;width:max-content;animation:tk 48s linear infinite}
+.ticker:hover .ticker-tr{animation-play-state:paused}
+.ticker-tr span{display:inline-flex;align-items:center;gap:18px;padding-right:18px;font-size:14px;font-weight:400;white-space:nowrap}
+.ticker-tr svg{width:9px;height:9px}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-label="What I work in"><div class="ticker-tr" id="tick"></div></div>
+<style>
+.stage{display:grid;gap:0 40px;padding-block:28px 24px;align-items:center}
+.ast{font-size:.5em;vertical-align:.7em;margin-left:.06em;font-weight:300}
+.stage h1{margin:0;font-weight:300;font-size:clamp(64px,11vw,172px);line-height:.84;letter-spacing:-.055em;position:relative;z-index:1}
+.stage .over{display:block;width:100%;max-width:560px;height:auto;margin:-15% 0 0 6%;rotate:-6deg;pointer-events:none;color:var(--ink);overflow:visible;position:relative;z-index:2}
+.intro{margin:14px 0 0;max-width:30ch;font-size:clamp(17px,1.6vw,21px);font-weight:400;line-height:1.35;letter-spacing:-.01em}
+.intro .bar{color:var(--soft);font-weight:300;margin-inline:.15em}
+.me3d{position:relative}
+.me3d .obj{aspect-ratio:7/6}
+.me-cap{display:grid;gap:12px;justify-items:center;text-align:center;margin-top:4px}
+.me-cap p{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.me-cap .me-sub{margin:8px auto 0;max-width:46ch;font-size:16px;line-height:1.5;color:var(--soft);min-height:4.5em}
+.me-go{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:400;text-decoration:none;border-bottom:1px solid currentColor;min-height:auto;padding-block:2px;margin-top:2px}
+.me-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.me-steps button{font:inherit;font-size:14px;font-weight:400;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+.me-steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.me-steps .num{margin-right:6px}
+.me3d .hand.tip{position:absolute;right:2%;top:4%;rotate:4deg;color:var(--soft);pointer-events:none}
+@media(max-width:899px){.me3d{margin-top:-40px}.me3d .obj{aspect-ratio:3/2}.me3d .hand.tip{top:52px;bottom:auto;right:0}}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(calc(100svh - 120px),780px)}}
+</style>
+<div class="wrap">
+  <div class="stage" id="stage" style="position:relative"><svg class="fl dk" style="right:3%;top:18%" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="left:34%;bottom:6%" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="left:24%;top:6%" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="left:41%;top:6%" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="left:1%;bottom:0" aria-hidden="true"><use href="#flw"/></svg>
+    <div>
+      <h1>Alina<span class="ast" aria-hidden="true">*</span><br>Park</h1>
+      <svg class="over" viewBox="0 0 740 220" aria-hidden="true"><text x="10" y="160" font-family="Pinyon Script, cursive" font-size="168" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6.5">portfolio</text></svg>
+      <p class="intro">Design Media Arts @ UCLA <span class="bar">|</span> Multidisciplinary Experience Designer &amp; Generative Media Artist</p>
+    </div>
+    <div class="me3d">
+      <div class="obj" id="mew"><canvas id="me" role="img" aria-label="A 3D object made of dots that turns into the things Alina makes"></canvas></div>
+      <span class="hand tip">drag me, move your cursor</span>
+      <div class="me-cap"><div aria-live="polite"><p id="mecap">Hi! I'm Alina, a multidisciplinary artist.</p><p class="me-sub" id="mesub">Design Media Arts @ UCLA '27. Tools change fast; ideas don't. I start every project with a concept and a story, then build it across spatial design, generative art and media art into worlds you can step into, a kind of beauty that can never be taken away.</p><a class="me-go" id="mego" href="#about">More about me</a></div><div class="me-steps" id="mesteps" role="group" aria-label="What I do"></div></div>
+    </div>
+  </div>
+</div>
+<style>
+.fav{position:relative;padding-block:56px 40px;overflow:hidden}
+.fav-t{position:absolute;inset:50% 0 auto;translate:0 -60%;margin:0;text-align:center;font-weight:300;font-size:clamp(52px,11vw,168px);line-height:.9;letter-spacing:-.055em;pointer-events:none}
+.fav-t .script{position:absolute;left:50%;top:72%;font-size:.5em;letter-spacing:0;rotate:-6deg;color:transparent;-webkit-text-stroke:1.1px var(--ink);white-space:nowrap}
+.ring-w{--cw:300px;--R:320px;position:relative;height:500px;perspective:1500px;touch-action:pan-y;cursor:grab}
+.ring-w:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:16/9;margin:calc(var(--cw)*-9/32) 0 0 calc(var(--cw)/-2);transform-style:preserve-3d;transform:translateZ(calc(-1*var(--R))) rotateX(-7deg) rotateY(var(--a,0deg))}
+.rc{position:absolute;inset:0;transform:rotateY(calc(var(--i)*360deg/var(--n,6))) translateZ(var(--R));text-decoration:none;color:var(--ink)}
+.rc .ph{height:100%}
+.rc-t{position:absolute;left:0;right:0;top:calc(100% + 8px);text-align:center;font:italic 400 14px "Courier Prime",ui-monospace,monospace;white-space:nowrap}
+.fav-ctl{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.fav-ctl button{font:inherit;font-weight:400;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:600px){.ring-w{--cw:180px;--R:190px;height:360px}}
+.map{padding-block:72px 72px}
+@media(min-width:760px){.map{padding-top:clamp(120px,12vw,180px)}}
+.obj{position:relative;aspect-ratio:1/1;touch-action:none;cursor:grab}
+.obj canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.obj .hand{position:absolute;left:4%;bottom:-36px;translate:-50% 0;color:var(--soft);white-space:nowrap;pointer-events:none}
+.map-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.map-main{grid-column:1/-1;max-width:460px;width:100%;justify-self:center}
+.map-q{text-align:center;font-size:clamp(18px,2vw,22px);font-weight:400;letter-spacing:-.01em;margin:28px 0 0}
+@media(min-width:760px){
+.map-in{display:block;position:relative;aspect-ratio:1240/720}
+.map-main{position:absolute;left:29%;top:0;width:42%;max-width:none}
+.map-in .fr{position:absolute;left:var(--x);top:var(--y);width:var(--w)}
+}
+</style>
+</div>
+<div class="wrap map" style="position:relative"><svg class="fl dk" style="left:6%;bottom:60px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="left:48%;top:-6px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="right:4%;top:36px" aria-hidden="true"><use href="#flw"/></svg>
+  <div class="map-in" id="mapin"><div class="map-main"><div class="obj" id="objw"><canvas id="obj" aria-label="A 3D object made of dots. Drag to spin, click to change its shape." role="img"></canvas><span class="hand">click me to change shape</span></div></div></div>
+  <p class="map-q">where do you want to start?</p>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="view" id="v-portfolio">
+<style>
+.pf-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-block:40px 12px}
+.pf-head h2{margin:0;font-weight:300;font-size:clamp(60px,10vw,150px);line-height:.85;letter-spacing:-.055em;position:relative}
+.pf-head h2 .script{position:absolute;left:46%;top:58%;font-size:.5em;rotate:-6deg;white-space:nowrap;letter-spacing:0;color:transparent;-webkit-text-stroke:1.1px var(--ink)}
+.pf-head p{margin:0;max-width:34ch;font:italic 400 16px/1.45 "Courier Prime",ui-monospace,monospace}
+.pf-index{display:flex;flex-wrap:wrap;gap:6px 22px;margin:28px 0 8px;padding-block:12px;border-block:1px solid var(--line)}
+.pf-index a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:400}
+.pf-index a:hover{text-decoration:underline}
+.pf{display:grid;align-items:center;gap:22px 40px;padding-block:56px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.pf:last-child{border-bottom:0}
+.pf-cover .xo-ex{transition:scale .35s ease,translate .35s ease;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pf-cover .xo-ex:hover{z-index:9;scale:1.05;translate:0 -4px}
+.pf-cover .xo-ex .ph{background:#fff}
+.pf-cover .xo-ex,.pf-cover .xo-img{box-shadow:0 1px 1px rgba(0,0,0,.18),1px 3px 8px -4px rgba(0,0,0,.35)}
+.pf-cover .xo-img{rotate:-1deg}
+.pf-cover .ph img{filter:none}
+.dk-clip{position:absolute;z-index:8;width:2.4cqw;min-width:12px;height:5.6cqw;min-height:28px;color:#6d6d6d;pointer-events:none}
+.dk-staple{position:absolute;z-index:8;width:2.6cqw;min-width:12px;height:2px;background:linear-gradient(#bdbdbd,#7a7a7a);border-radius:1px;box-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none}
+.dk-note{position:absolute;z-index:8;font:400 clamp(18px,3.6cqw,30px)/1 "Reenie Beanie",cursive;color:var(--ink);white-space:nowrap;pointer-events:none}
+.dk-arw{position:absolute;z-index:8;width:7cqw;height:3.5cqw;min-width:34px;min-height:17px;color:var(--ink);pointer-events:none;transform-origin:0 50%}
+.pf.sp{display:block;padding-block:48px}
+.sp-page{position:relative;container-type:inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;align-items:start}
+.sp-page .sp-it{display:block;text-decoration:none;color:inherit;container-type:normal}
+.sp-it .ph{background:transparent}
+.sp-it .ph img{filter:none;transition:opacity .3s}
+.sp-it:hover .ph img{opacity:.88}
+.sp-cap{display:block;margin-top:5px;font-size:12px;line-height:1.3;color:var(--soft)}
+.sp-note{grid-column:1/-1;margin:0;font:italic 400 13px/1.45 "Courier Prime",ui-monospace,monospace;color:var(--soft)}
+.sp-txt{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;padding-top:6px}
+.sp-txt h3{margin:0;font-weight:300;font-size:clamp(40px,11vw,64px);line-height:.95;letter-spacing:-.04em}
+.sp-txt .meta{margin:0;font-size:13px}
+.sp-txt p{margin:0;font-size:14px;line-height:1.55}
+.sp-txt .pf-cta{min-height:42px;padding:0 20px;font-size:14px}
+.sp-title{grid-column:1/-1;margin:8px 0 0;font-weight:300;font-size:clamp(40px,11vw,72px);line-height:.9;letter-spacing:-.05em}
+.sp-hd,.sp-pg{display:none}
+@media(max-width:1279px){
+.sp-page{gap:12px}
+.sp-page .sp-it:first-of-type,.sp-page .sp-it:nth-of-type(even):last-of-type{grid-column:1/-1}
+.sp-page .sp-it .ph{aspect-ratio:4/3!important;width:100%}
+.sp-page .sp-it:first-of-type .ph,.sp-page .sp-it:nth-of-type(even):last-of-type .ph{aspect-ratio:16/9!important}
+.sp-page .sp-it .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.sp-page>.fl{display:none}
+.sp-page .sp-it{order:0!important}
+.sp-note{margin-top:6px}
+.sp-title,.sp-txt{max-width:680px}
+}
+@media(min-width:1280px){
+.sp-page{display:block;aspect-ratio:100/61;padding:0}
+.sp-page .sp-it{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw)}
+.sp-txt{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw);padding:0;gap:10px}
+.sp-title{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);margin:0;white-space:nowrap;font-size:clamp(56px,6.8cqw,104px)}
+.sp-txt p{font-size:clamp(12px,1.05cqw,14px)}
+.sp-txt .meta{font-size:clamp(12px,1cqw,13px)}
+.sp-note{position:absolute;left:0;top:24cqw;width:16cqw;font-size:clamp(12px,1cqw,13px)}
+.sp-hd{display:block;position:absolute;right:0;top:0;font-size:12px;color:var(--soft)}
+}
+.cap-t{position:absolute;left:6px;bottom:6px;z-index:2;padding:1px 6px;background:rgba(255,255,255,.85);color:#1c1c1c;font:italic 400 12px/1.4 "Courier Prime",ui-monospace,monospace;white-space:nowrap}
+.pf.light .xo-t.in{color:#a3a3a3;-webkit-text-stroke:0;mix-blend-mode:darken}
+.pf-cover{position:relative;display:block;color:inherit;text-decoration:none;cursor:none;container-type:inline-size}
+.pf-cover .xo-img .ph{transition:filter .4s}
+.pf-cover .fr{position:absolute;right:-12px;top:calc(8cqw - 16px);z-index:5;padding:26px 16px 10px;min-width:120px}
+.pf-cover .fr .lb{font-size:14px}
+.pf-txt{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.pf-txt h3{margin:0;font-weight:300;font-size:clamp(40px,5.2vw,76px);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
+.pf-txt .meta{margin:0}
+.pf-txt p{margin:0;font-size:15px;line-height:1.55;max-width:50ch}
+.pf-cta{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:16px;font-weight:400}
+.pf-cta:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.pf-cta svg{width:12px;height:12px}
+.bubble{position:fixed;left:0;top:0;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center;font-size:14px;font-weight:400;line-height:1.15;pointer-events:none;scale:0;transition:scale .25s ease}
+.bubble.on{scale:1}
+@media(hover:none){.pf-cover{cursor:pointer}.bubble{display:none}}
+@media(max-width:600px){.pf-cover .fr{right:0}}
+@media(min-width:860px){.pf{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.pf:nth-child(even) .pf-cover{order:2}.pf:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+</style>
+<div class="wrap">
+  <div class="pf-head">
+    <h2>Portfolio<span class="script" aria-hidden="true">selected work</span></h2>
+    <p>Four projects in depth. Each one opens as a full case study, on its own website or as a PDF.</p>
+  </div>
+  <div style="position:relative"><svg class="fl dk" style="right:0;top:22px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="right:36%;top:-120px" aria-hidden="true"><use href="#flw"/></svg></div>
+  <nav class="pf-index" id="pfidx" aria-label="Portfolio projects"></nav>
+  <div id="pflist"></div>
+</div>
+<div class="bubble" id="bubble" aria-hidden="true"></div>
+</section>
+
+<!-- WORKS -->
+<section class="view" id="v-works">
+<style>
+.subtabs{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border:1px solid var(--line);border-radius:26px}
+.subtabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:22px;text-decoration:none;font-size:15px;font-weight:400}
+.subtabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.subtabs a:not([aria-current]):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-block:40px 28px}
+.head h2{margin:0;font-weight:300;font-size:clamp(56px,9vw,128px);line-height:.86;letter-spacing:-.05em;position:relative}
+.head h2 .script{position:absolute;left:40%;top:52%;font-size:.62em;rotate:-6deg;white-space:nowrap;letter-spacing:0;color:transparent;-webkit-text-stroke:1.1px var(--ink)}
+.head p{margin:0;max-width:36ch;font:italic 400 16px/1.45 "Courier Prime",ui-monospace,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.chips button{font:inherit;font-weight:400;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 32px;padding:12px 0 96px;position:relative}
+#v-works .wrap,#v-play .wrap{position:relative}
+#v-play .head h2{font-size:clamp(44px,6vw,84px)}
+#v-play .head{padding-block:36px 24px}
+#v-play .wrap::before{content:"For fun";position:absolute;right:-2%;top:120px;font:400 clamp(160px,22vw,340px)/1 "Pinyon Script",cursive;color:transparent;-webkit-text-stroke:1px light-dark(#e6e6e6,#2c2c2c);pointer-events:none;z-index:0;rotate:-8deg;white-space:nowrap}
+#v-works .head h2{font-size:clamp(44px,6vw,84px)}
+#v-works .head{padding-block:36px 24px}
+#v-works .wrap::before{content:"Projects";position:absolute;right:-2%;top:120px;font:400 clamp(160px,22vw,340px)/1 "Pinyon Script",cursive;color:transparent;-webkit-text-stroke:1px light-dark(#e6e6e6,#2c2c2c);pointer-events:none;z-index:0;rotate:-8deg;white-space:nowrap}
+.idx .wk,.chips,.head,.subtabs{position:relative;z-index:1}
+.idx .wk{grid-column:auto!important;margin-top:0!important}
+.idx .wk .ph{aspect-ratio:16/9!important;background:light-dark(#f3f3f2,#222)}
+.idx .wk .ph img{transition:transform .6s ease}
+.idx .wk:hover .ph{rotate:none;scale:none}
+.idx .wk:hover .ph img{transform:scale(1.035)}
+.idx .wk .tag,.idx .wk .fr{display:none}
+.idx .cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin-top:14px;align-items:baseline}
+.idx .cap b{display:contents;font-weight:400}
+.idx .cap .num{grid-row:1/3;width:auto;height:auto;border:0;margin:0;font:400 13px/1.4 "Inter Tight",sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.idx .cap .tt{font:400 16px/1.3 "Inter Tight",sans-serif;font-style:normal;color:var(--ink);letter-spacing:-.01em}
+.idx .wk .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.06));pointer-events:none}
+.idx .cap>span:last-child{font:400 13px/1.4 "Inter Tight",sans-serif;color:var(--soft)}
+@media(max-width:900px){.idx{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 20px}}
+@media(max-width:560px){.idx{grid-template-columns:1fr}}
+.wk{grid-column:1/-1;text-decoration:none;color:inherit;display:block}
+.wk .ph{transition:rotate .35s ease,scale .35s ease}
+.wk:hover .ph{rotate:-1.2deg;scale:1.015}
+.wk.light .tag{-webkit-text-stroke-color:var(--ink)}
+.wk .tag{position:absolute;right:12px;bottom:6px;font-size:min(52px,9cqw);color:transparent;-webkit-text-stroke:1px #fff;white-space:nowrap}
+.wk .fr{position:absolute;top:-16px;right:-14px;padding:24px 14px 8px;min-width:120px}
+@media(max-width:759px){.wk .fr{right:8px}}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:12px;font-size:15px}
+.cap b{font-weight:500;letter-spacing:-.01em}
+.cap span{color:var(--soft);font:italic 400 14px "Courier Prime",ui-monospace,monospace}
+@media(min-width:760px){.wk{grid-column:var(--c);margin-top:var(--o)}}
+</style>
+<div class="wrap">
+  <nav class="subtabs" aria-label="Projects sections"><a href="#works" aria-current="page">Projects</a><a href="#play">For fun</a></nav>
+  <div class="head">
+    <h2>Projects<svg class="fl" style="position:static;display:inline-block;vertical-align:top;margin:6px 0 0 14px" aria-hidden="true"><use href="#flw"/></svg></h2>
+    <p>Media art, film, 3D and design, all built on storytelling.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filter works" id="chips"></div><div style="position:relative;height:0"><svg class="fl dk" style="left:30%;top:-56px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="right:2%;top:-90px" aria-hidden="true"><use href="#flw"/></svg></div>
+  <div class="idx" id="idx"></div>
+</div>
+</section>
+
+<!-- FOR FUN -->
+<section class="view" id="v-play">
+<style>
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px;padding-block:20px 80px}
+.board .piece{padding-top:16px}
+.fz{display:block;border:1px solid var(--ink);background:var(--bg);overflow:hidden}
+.fz .ph{background:transparent}
+.fz.oval{border-radius:50%}
+.fz.oval .ph{aspect-ratio:4/5!important}
+.board .fw{font:italic 300 16px/1.2 "Inter Tight",sans-serif;color:var(--ink);letter-spacing:.01em}
+.board .fw.u{text-decoration:underline;text-underline-offset:3px}
+.board .fn{display:none}
+.flw{display:none}
+#v-play .wrap{position:relative}
+.board .ph img{filter:none}
+.fr-c{position:absolute;right:-18px;top:-14px;padding:24px 14px 8px;min-width:110px}
+.fr-w{width:100%;padding:28px 16px 12px}.fr-w .ph{width:100%}
+.mini{position:absolute;right:-14%;bottom:-16%;width:42%;z-index:3;rotate:4deg}
+.board .xo .xo-t{font-size:calc(var(--fs)*1cqw)}
+@media(max-width:899px){.piece .hand{white-space:normal}.fr-c{right:0}.mini{right:0;bottom:-10%;width:38%}.board .xo-t.out{max-width:none}}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools button{font:inherit;font-weight:400;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
+.tools button:hover{border-color:var(--peri)}
+@media(min-width:900px){
+.board{display:block;position:relative;height:1820px;margin-top:40px}
+.board .piece{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:0deg}
+.board .fn{display:block}
+.flw{display:block}
+.board .hand{position:absolute;left:var(--nx,105%);top:var(--ny,30%);width:max-content;max-width:180px}
+.board .fn{position:absolute;right:-8px;top:-30px;font:300 15px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink)}
+.flw{display:block;position:absolute;width:26px;height:26px;color:var(--soft);pointer-events:none}
+}
+</style>
+<div class="wrap">
+  <nav class="subtabs" aria-label="Projects sections"><a href="#works">Projects</a><a href="#play" aria-current="page">For fun</a></nav>
+  <div class="head">
+    <h2>For fun<svg class="fl" style="position:static;display:inline-block;vertical-align:top;margin:6px 0 0 14px" aria-hidden="true"><use href="#flw"/></svg></h2>
+    <p>Illustration, posters, motion and 3D pieces I make for joy, friends and clubs.</p>
+  </div>
+  <div style="position:relative;height:0"><svg class="fl dk" style="left:34%;top:-40px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="left:60%;top:-30px" aria-hidden="true"><use href="#flw"/></svg></div>
+  <div class="idx" id="board"></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+<style>
+.ab{display:grid;gap:48px;padding-block:40px 80px}
+.ab-pic{position:relative;max-width:400px;width:100%}
+.ab-pic .hand{display:block;text-align:right;margin-top:-10px;rotate:3deg}
+.ab h2{margin:0 0 28px;font-weight:300;font-size:clamp(28px,3.4vw,44px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:0 0 28px;font-size:16px}
+.facts dt{color:var(--soft);font:italic 400 15px/1.6 "Courier Prime",ui-monospace,monospace}
+.facts dd{margin:0;font-weight:400}
+.bio p{margin:0 0 18px;max-width:60ch;font-size:17px;color:var(--soft)}
+.bio b{display:block;margin-bottom:4px;font-weight:400;font-size:clamp(20px,2vw,24px);line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.belief{position:relative;margin:44px 0 48px;padding:34px 0 30px;border-block:1px solid var(--line)}
+.belief p{margin:0;max-width:30ch;font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.belief .script{position:absolute;right:0;top:-.55em;font-size:clamp(40px,5vw,64px);color:transparent;-webkit-text-stroke:1.1px var(--ink);rotate:-5deg;background:var(--bg);padding-inline:8px}
+.sec{margin:0 0 16px;font-size:clamp(24px,2.6vw,32px);font-weight:300;letter-spacing:-.02em}
+@media(max-width:520px){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:10px}}
+.prac{display:grid;gap:24px 32px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin-bottom:48px}
+.prac h3,.lists h3{margin:0 0 6px;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.prac p{margin:0;color:var(--soft)}
+.lists{display:grid;gap:28px 32px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));padding-top:28px;border-top:1px solid var(--line)}
+.lists ul{margin:0;padding:0;list-style:none;font-size:17px;line-height:1.55;letter-spacing:-.01em}
+@media(min-width:860px){.ab{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}.ab-pic{position:sticky;top:100px;align-self:start}}
+</style>
+<div class="wrap ab" style="position:relative"><svg class="fl" style="right:2%;top:40px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="right:8%;bottom:120px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="left:4%;bottom:40px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="left:31%;top:14px" aria-hidden="true"><use href="#flw"/></svg>
+  <div class="ab-pic"><div id="abxo"></div></div>
+  <div>
+    <h2>Alina Park is a Korean American experience designer and media artist creating immersive, story-driven environments.</h2>
+    <dl class="facts">
+      <dt>Studying</dt><dd>Design Media Arts @ UCLA '27</dd>
+      <dt>Working across</dt><dd>Spatial design, experience design, generative art, media art, 3D modeling</dd>
+      <dt>Drawn to</dt><dd>Storytelling, concept development and execution, immersive environments, emotional connection</dd>
+    </dl>
+    <a class="pf-cta" id="resume" href="files/Alina_Park_Resume.pdf" download="Alina_Park_Resume.pdf" style="margin:4px 0 36px">Download resume<svg viewBox="0 0 12 12" aria-hidden="true" style="width:12px;height:12px"><path d="M6 2v7M3 6.5L6 9.5 9 6.5M2.5 10.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="bio">
+      <p><b>Ideas come first</b>As AI makes images, code and motion easier to produce than ever, what remains most valuable is what can't be generated: the concept behind a work and the story it tells. Alina begins every project there, with an idea worth feeling, and chooses the medium only after. Her technical range serves the story, never the other way around.</p>
+      <p><b>Emotion, technology and space</b>Her practice examines how emotion, technology and space inform one another. Through experimentation and world-building, she translates internal states and ideas into environments audiences can enter and feel.</p>
+      <p><b>A multidisciplinary approach</b>Alina works across spatial design, interactive media, 3D animation, generative systems and audiovisual storytelling. This range lets her approach each project holistically, connecting narrative, technology and design while holding a strong aesthetic point of view.</p>
+      <p><b>From concept to execution</b>Across academic, independent and collaborative productions, she has contributed to and led interdisciplinary teams from early concept through final delivery. She is fluent in iterative workflows, responsive to feedback, and committed to aligning creative vision with production realities.</p>
+    </div>
+    <div class="belief">
+      <span class="script" aria-hidden="true">philosophy</span><svg class="fl" style="left:-2px;bottom:-13px;background:var(--bg)" aria-hidden="true"><use href="#flw"/></svg>
+      <p>Anyone can make an image now. What stays human is knowing why it should exist, and what it should make someone feel.</p>
+    </div>
+    <div class="lists">
+      <div><h3>Skills</h3><ul><li>Interactive media</li><li>3D modeling</li><li>Animation</li><li>Graphic, character and brand design</li><li>Environment, spatial and UI/UX design</li><li>Generative art</li><li>Real-time development</li><li>Storyboarding</li><li>3D printing</li><li>Installation</li></ul></div>
+      <div><h3>Software</h3><ul><li>TouchDesigner</li><li>Blender</li><li>Cinema 4D</li><li>Maya</li><li>Rhino</li><li>Processing and p5.js</li><li>Adobe Creative Suite</li><li>Figma</li><li>Framer</li><li>Canva</li></ul></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DETAIL -->
+<section class="view" id="v-detail">
+<style>
+.fitc .xo-img .ph{background:light-dark(#f3f3f2,#222)}
+.fitc .xo-img .ph img{object-fit:contain}
+.dvid{position:relative;max-width:1080px;padding-top:clamp(8px,1.5vw,20px)}
+.dvid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.dvid-t{position:absolute;left:2%;top:0;font-size:clamp(36px,5vw,72px);rotate:-4deg;color:var(--ink);z-index:2;pointer-events:none;white-space:nowrap}
+.wk .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.dclips{max-width:1080px;margin-top:clamp(40px,6vw,72px);position:relative}
+.dclips-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:18px}
+.dclips-h .script{font-size:clamp(34px,4vw,52px);rotate:-4deg;color:transparent;-webkit-text-stroke:1.1px var(--ink);line-height:1.1}
+.dclips-h .type{font-size:13px;color:var(--soft)}
+.fli{width:26px;height:26px;color:var(--soft);align-self:center;flex:none}
+.cg{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:36px 28px}
+.dhero{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.cg .gimg{margin-top:0!important}
+.clp img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:light-dark(#f3f3f2,#222)}
+.lbx{position:fixed;inset:0;z-index:200;background:color-mix(in srgb,var(--bg) 94%,transparent);display:grid;place-items:center;padding:4vw;cursor:zoom-out}
+.lbx img{max-width:100%;max-height:88vh;object-fit:contain;border:1px solid var(--line);background:var(--bg);padding:8px}
+.lbx p{position:absolute;left:4vw;bottom:3vh;margin:0;font:italic 400 14px 'Courier Prime',monospace;color:var(--soft)}
+.clp{all:unset;cursor:pointer;display:block;position:relative}
+.clp:nth-child(3n+2){margin-top:22px}
+.clp .cv{display:block;border:1px solid var(--line);padding:6px;background:var(--bg);transition:border-color .2s}
+.clp video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:light-dark(#f3f3f2,#222)}
+.clp .cap{display:block;margin-top:10px;font-size:13px;color:var(--ink)}
+.clp .cap b{font-weight:400;color:var(--soft);margin-right:4px}
+.clp:hover .cv,.clp.on .cv{border-color:var(--ink)}
+.clp.on .cap::after{content:"  now playing";color:var(--soft)}
+.clp:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+@media (max-width:760px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.clp:nth-child(3n+2){margin-top:0}.clp:nth-child(2n){margin-top:18px}}
+.pf-list{list-style:none;margin:4px 0 22px;padding:0;border-top:1px solid var(--line)}
+.pf-list li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pf-list span{grid-row:1/3;font:italic 400 13px/1.5 'Courier Prime',monospace;color:var(--soft)}
+.pf-list b{font-weight:400;font-size:15px;color:var(--ink)}
+.pf-list i{font-style:normal;font-size:13px;color:var(--soft)}
+.pf-cta.soon{opacity:.55;cursor:default;pointer-events:none}
+.pf-cover.nolink{cursor:default}
+.dlinks{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pf-cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.wk .ph img,#detail .ph img,.rc .ph img{filter:none}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-size:15px;font-weight:400;text-decoration:none;border-bottom:1px solid var(--line)}
+.dh{display:grid;gap:20px 40px;padding-block:24px 32px;align-items:end}
+.dh h2{margin:0;position:relative;font-weight:300;font-size:clamp(52px,8.5vw,120px);line-height:.88;letter-spacing:-.05em;text-wrap:balance}
+.dh h2 .script{position:absolute;right:0;bottom:-.45em;font-size:.6em;rotate:-6deg;letter-spacing:0;white-space:nowrap;color:transparent;-webkit-text-stroke:1.1px var(--ink)}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:0;font:italic 400 15px "Courier Prime",ui-monospace,monospace}
+.meta dt{color:var(--soft)}.meta dd{margin:0;font-weight:400}
+.dbody{display:grid;gap:32px 40px;padding-block:40px}
+.dbody p{margin:0 0 14px;max-width:60ch;font-size:17px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;padding-bottom:40px}
+.trio figure{margin:0}.trio figure:nth-child(2){margin-top:48px}
+.trio figcaption{margin-top:6px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:28px 80px;border-top:1px solid var(--line)}
+.pn a{text-decoration:none;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.02em;min-height:44px}
+.pn a span{display:block;font-size:13px;color:var(--soft);letter-spacing:0}
+.pn a:last-child{text-align:right}
+@media(min-width:860px){.dh{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}.dbody{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(max-width:560px){.trio{grid-template-columns:1fr 1fr}.trio figure:nth-child(3){display:none}}
+</style>
+<div class="wrap" id="detail" style="position:relative"></div>
+</section>
+</main>
+
+<style>
+.foot{background:radial-gradient(circle,rgba(0,0,0,.1) .8px,transparent 1.2px) 0 0/3px 3px,var(--blue);box-shadow:0 -1px 0 var(--crease)}
+.foot .wrap{display:grid;gap:20px 40px;padding-block:48px 40px}
+.foot .script{font-size:clamp(44px,6vw,80px);color:var(--ink)}
+.foot a.mail{font-size:clamp(22px,3.4vw,42px);letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid currentColor}
+.foot .row{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;font-weight:400}
+.foot .row a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:860px){.foot .wrap{grid-template-columns:1fr auto;align-items:end}}
+</style>
+<footer class="foot"><div class="wrap" style="position:relative"><svg class="fl" style="right:32%;bottom:22px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="left:56%;top:18px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="left:28%;top:52px" aria-hidden="true"><use href="#flw"/></svg>
+  <div><p class="script" style="margin:0 0 14px">say hello</p><a class="mail" href="mailto:60alinapark06@gmail.com">60alinapark06@gmail.com</a></div>
+  <div class="row"><a href="https://instagram.com/nuekive" target="_blank" rel="noopener">Instagram @nuekive</a><span style="align-self:center" class="small">© 2026 Alina Park</span></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const WORKS=[
+ {id:'teapot',video:'vid/teapot.mp4',links:[],t:'Teapot',tag:'pour slowly',m:'Collage motion graphic',y:2026,cat:['motion'],tools:'Adobe Photoshop, After Effects, Premiere Pro',img:'img/pj-teapot.jpg',alt:'A glowing white teapot against a textured, cyanotype-blue background',ar:'1920/1080',c:'1 / span 7',o:'0px',fav:1,
+  d:['A teapot is not designed to pour everything out at once. The more it holds, the heavier it becomes, and without care it can overflow or cause harm, so it releases water slowly, always adjusting its angle, speed and timing.','Life feels similar. We carry more than we realize: emotions, desires, possibilities, regrets, love and anxiety. Life asks less about how much we hold than how carefully we choose to pour, and how we notice and handle what we feel.','In the end, breaking the teapot is not simply a release from stress. Life fractures into emotional fragments, each one needing care, and gathered together they reveal themselves as forms of love and peace.']},
+ {id:'so-so-sad',video:'vid/sososad.mp4',links:[],light:1,t:'So So Sad…',tag:'love, then reach again',m:'2D animated short film',y:2026,cat:['film'],tools:'Procreate, Adobe Photoshop',course:'UCLA DESMA 24, Video and Motion midterm project',img:'img/pj-sososad.jpg',alt:'Pencil drawing of a small puppy facing a balloon dog on a white background',ar:'1280/720',c:'9 / span 4',o:'120px',fav:1,
+  d:['A one-minute animation about a puppy who meets a balloon dog and feels the simple, immediate joy of a new friendship. They love each other.','The puppy, unaware of its friend\'s fragility, loves without calculation. In a moment of ordinary excitement that love becomes too forceful, and the balloon dog pops. The harm comes not from cruelty but from innocence and unmeasured affection.','Then another dog approaches. It is not a replacement or a resolution but a continuation: connection remains possible after rupture. To love is to hold something that may not last, and to reach again after loss is an act of courage.']},
+ {id:'asap',video:'vid/asap.mp4',links:[],light:1,t:'ASAP',tag:'hurry up, baby',m:'Music video and visualizer',y:2026,cat:['film'],img:'img/pj-asap.jpg',alt:'Title card for ASAP: a woman seated in the center of a white frame between typographic panels reading AS AP and BA BY',ar:'1920/1080',c:'2 / span 5',o:'-30px',
+  d:['A music video and visualizer, directed by Alina Park with cast Jihoo.']},
+ {id:'angels-subject',video:'vid/angels-subject.mp4',clipsTitle:'3D assets',clips:[['vid/a3d.mp4','museum walkthrough'],['vid/a3d-x2.mp4','asset turntable'],['vid/a3d-x3.mp4','asset turntable'],['vid/a3d-x4.mp4','asset turntable'],['vid/a3d-x1.mp4','asset, vertical'],['vid/a3d-x5.mp4','asset, vertical']],links:[],light:1,t:'Angel\'s Subject',tag:'rising from chaos',m:'Multimedia short film',y:2025,cat:['film','3d'],tools:'Blender, Cinema 4D, TouchDesigner, Midjourney, Adobe Photoshop, Premiere Pro',course:'UCLA DESMA 114, Experiment in Virtuality final project',img:'img/pj-angel.jpg',alt:'Title card for Angel\'s Subject: ocean foam in a circular frame surrounded by script and sans-serif typography',ar:'1920/1080',c:'8 / span 5',o:'60px',fav:1,
+  d:['A short film that turns an internal emotional landscape into an architectural and cinematic experience, exploring how chaos, self-awareness and the longing for peace coexist.','It begins in the ocean, a metaphor for the unconscious where fear, desire, confusion and ambition collide. From this sea an angel emerges: a softer, peaceful self that does not descend from the heavens but rises from chaos. As the angel collapses, the chaos around it hardens into a smooth white architectural shell, a museum of purified chaos filled with fragments of unresolved emotion.','In the final scene the angel and the building dissolve into light and return to the sea. Peace is not reached by eliminating chaos but by letting it coexist within us, and the film becomes a meditation on embracing imperfection as the foundation of identity.','Every 3D asset in the film was modeled and animated by hand in Blender and Cinema 4D: the furniture, the staircase and the fragmented objects that fill the museum of purified chaos.']},
+ {id:'skrr',video:'vid/skrr.mp4',clips:[['vid/skrr-x1.mp4','live code view']],t:'SKRR',tag:'turn it up',m:'Audio-reactive typographic system',y:2025,cat:['interactive','generative'],tools:'p5.js, WEBGL',course:'UCLA DESMA 28, Interactivity final project',img:'img/pj-skrr.jpg',alt:'Black screen with the word SKRR in gothic type, wrapped by looping white Bezier ribbons, with sliders for font size, line amount and audio reactivity',ar:'1920/856',c:'1 / span 4',o:'20px',fav:1,links:[['Try it live','https://users.dma.ucla.edu/~alinaparks2/SKRR_FINAL_PROJECT'],['Watch the video','https://alinaparkportfolio.framer.website/skrr']],
+  d:['A real-time, audio-reactive typographic system and interactive 3D sphere built with p5.js. Editable text is rebuilt from a sampled font and connected by dynamic Bezier lines that respond to bass, mid and treble frequencies.','Sound controls scale, density, opacity and spatial distribution, so the typography keeps reconfiguring during playback, while a generative WEBGL background adds depth with a slowly rotating orb and noise-based patterns.']},
+ {id:'equals',video:'vid/equals.mp4',links:[],t:'< = >',tag:'drawing is memory',m:'Real-time interactive projection',y:2024,cat:['interactive'],tools:'TouchDesigner, Kinect v2',course:'UCLA DESMA 21, Drawing and Color final project',img:'img/pj-eq.jpg',alt:'A hand raised toward a projection, pulling a glowing ribbon of white and teal fluid across a dark wall',ar:'1920/1080',c:'6 / span 7',o:'-10px',fav:1,
+  d:['Prompt: define drawing. Drawing is movement. Drawing is creation. And drawing is memory.','The audience shapes a dynamic, colorful fluid with their own body, tracked by a Kinect. Like drawing in sand, each stroke fades with the rhythm of the waves, capturing the fleeting yet eternal cycle of creation, movement and memory. The hand becomes the brush, and the body guides every mark.']},
+ {id:'neutron-hue',video:'vid/neutron.mp4',clips:[['vid/neutron-x1.mp4','neuron, second take'],['vid/neutron-x2.mp4','behind the network']],links:[],t:'Neutron Hue',tag:'an active node',m:'Real-time interactive media',y:2024,cat:['interactive'],tools:'TouchDesigner',img:'img/pj-neutron-hue.jpg',alt:'A TouchDesigner network over a field of electric blue and acid-yellow light, with camera inputs of the participant on the left',ar:'1280/720',c:'1 / span 6',o:'30px',fav:1,
+  d:['An interactive, immersive work that visualizes the relationship between human input and simulated neural and electrical systems.','Drawing on the visual language of lightning and neural networks, the system translates participant movement into shifts in color, intensity and spatial energy. It explores how perception, emotion and technology intersect, positioning the viewer as an active node within a responsive computational environment.']},
+ {id:'xyz',video:'vid/xyz.mp4',links:[],t:'X / Y / Z',tag:'never quite aligned',m:'Interactive particle fluid simulation',y:2024,cat:['interactive','generative'],tools:'TouchDesigner',img:'img/pj-xyz.jpg',alt:'TouchDesigner workspace showing black and white marbled fluid particles and a render preview',ar:'1518/878',c:'8 / span 5',o:'90px',fav:1,
+  d:['X/Y/Z reflects emotional imbalance and the difficulty of synchronizing inner feelings with external relationships. The title suggests coordinates that never fully align: emotional drift, hesitation and the quiet tension between closeness and distance.','Particles continuously melt and flow downward, a picture of collapse and uncertainty. When the cursor enters, they avoid it rather than follow it, so every attempt to intervene deepens the fragmentation. Distance becomes a form of communication rather than absence.']},
+ {id:'memoreve',video:'vid/memoreve.mp4',clips:[['vid/memoreve-x1.mp4','part two']],links:[],t:'Memoreve',tag:'memories become dreams',m:'Animation, photobooth installation and poster',y:2024,cat:['client'],tools:'Adobe Photoshop, Procreate',course:'CalArts BFA Graduation Thesis Show promotion',img:'img/pj-memoreve.jpg',alt:'Installation view: a monitor showing a group photobooth picture dissolving into pixelated fragments, beside a small screen and a photo printer',ar:'1728/1080',c:'2 / span 4',o:'-40px',
+  d:['Memories are the basis of our decisions and judgments, and perhaps what finally lets us be ourselves. Memoreve is about memories and dreams: how truth becomes memory, how memories gather into truth, and how memories and dreams keep creating each other.','What did I do yesterday? An animated film. In the repetition of daily life, moments slip by and memories fade, while dreams are born from vivid memories. Watching myself lose the line between dream and reality inspired the piece.','Were you here today? A photobooth application that extends the film and questions our reliance on photos as evidence of memory. Its pictures come out distorted, so the records become unreliable, and the moment can only be kept by remembering it.','What time is it now? An animation about time that is shared equally and flows at a constant pace, yet speeds up in joy and slows in anguish.']},
+ {id:'pulse-of-the-waves',video:'vid/pulse.mp4',links:[],t:'The Pulse of the Waves',tag:'you are like a solace',m:'Real-time visual programming',y:2024,cat:['generative'],tools:'TouchDesigner, Adobe Premiere Pro',img:'img/pj-pulse.jpg',alt:'Concentric rings of white light spiraling through darkness like a tunnel of waves',ar:'1920/1080',c:'7 / span 6',o:'40px',
+  d:['Surging and raging as if on the brink of suffocation, only to settle into tranquility as if nothing ever happened.','You are a rare form of empathy, neither stagnant nor overflowing, letting everything flow freely. You are like a solace.']},
+ {id:'gom-in',video:'vid/gomin.mp4',clips:[['vid/gomin-x1.mp4','glitchy ball'],['vid/gomin-x2.mp4','neon bars'],['vid/gomin-x3.mp4','pink lasers'],['vid/gomin-x4.mp4','tunnel'],['vid/gomin-x5.mp4','sci-fi pink'],['vid/gomin-x6.mp4','code rain'],['vid/gomin-x7.mp4','pink landscape'],['vid/gomin-x8.mp4','gradient noise']],links:[],client:1,t:'GOM IN',tag:'party, Y2K style',m:'Party branding, social media and VJ',y:'2024–2025',sy:2025,cat:['client'],tools:'Blender, Adobe Photoshop, Illustrator, Resolume Arena',img:'img/pj-gom-in.jpg',alt:'GOM IN Y2K Summer Party poster: fluffy white bears in denim overalls on a grassy field under a blue sky, with goldfish, bubbles and Y2K gadgets',ar:'1918/1080',
+  d:['Party planning, branding, social media marketing and live visuals for GOM IN, a party series in Los Angeles: the 2024 Halloween Party, the 2025 Valentine\'s Party and the 2025 Y2K Summer Party.','I designed the identity and posters, ran the social campaign and performed the audiovisual VJ set live in Resolume Arena. The series brought in more than $1,500 in profit.']},
+ {id:'blanet',links:[],gallery:[{t:'the brand',cols:3,items:[['img/blanet-02.jpg','brand story'],['img/blanet-03.jpg','core concepts'],['img/blanet-04.jpg','wellness persona']]},{t:'the mark',cols:4,items:[['img/blanet-05.jpg','primary logo'],['img/blanet-06.jpg','wordmark'],['img/blanet-07.jpg','first sketches'],['img/blanet-08.jpg','B explorations']]},{t:'on the shelf',cols:3,items:[['img/blanet-09.jpg','energy drink'],['img/blanet-10.jpg','modern noodle'],['img/blanet-11.jpg','modern noodle, flavors']]}],client:1,t:'BLANET',tag:'star-marked',m:'Branding, logo, product and packaging design',y:2025,cat:['client'],tools:'Adobe Illustrator, Photoshop, InDesign',img:'img/pj-blanet.jpg',alt:'BLANET cover: the lowercase blanet wordmark glowing over a purple planet, with the line Define your wellness, live on Blanet',ar:'1920/1080',
+  d:['A brand identity spanning logo, product and packaging design.','Considered for a food and beverage brand for BTS.']}
+];
+WORKS.sort((a,b)=>(b.sy||b.y)-(a.sy||a.y));
+{const ORD=['pulse-of-the-waves','equals','angels-subject','so-so-sad','blanet','asap','xyz','teapot','neutron-hue','skrr','gom-in'];const rk=w=>{const k=ORD.indexOf(w.id);return k<0?ORD.length:k};WORKS.sort((a,b)=>rk(a)-rk(b))}
+{const P=[[1,7,0],[9,4,120],[2,5,-30],[8,5,60],[1,4,20],[6,7,-10],[1,6,30],[8,5,90],[2,4,-40],[7,6,40],[1,6,0],[8,5,70],[3,8,20]];
+WORKS.forEach((w,i)=>{let [st,sp,o]=P[i%P.length];const [a,b]=w.ar.split('/').map(Number);if(b>a)sp=Math.min(sp,4);w.c=`${st} / span ${sp}`;w.o=o+'px'})}
+const FUN=[
+ 
+ 
+ 
+ 
+ 
+ {id:'love-web',links:[['View the full project','https://alinaparkportfolio.framer.website/love-web']],note:'woven, slowly',x:'12%',y0:'480px',w:'24%',r:'3deg',nx:'2%',ny:'102%',t:'Love Web',tag:'slowly entangled',m:'3D modeling and line art',y:2024,cat:['3d','art'],tools:'Blender, Adobe Illustrator, Photoshop',img:'img/pj-love-web.jpg',alt:'Black and white composition of a woman seen from behind, wrapped in fine glowing threads, framed by panels of wireframe hearts and webs',ar:'575/498',
+  d:['Subtly woven, slowly entangled.','Emotions are thin and fragile. Once they knot, they refuse to loosen, trembling at even the slightest vibration. Perhaps this is how we come to be: gradually and deeply entangled with one another.']},
+ {id:'fairy-thorn',note:'sculpted, strand by strand',x:'60%',y0:'520px',w:'26%',r:'-2deg',nx:'2%',ny:'102%',t:'Fairy Thorn',tag:'grown in vines',m:'3D modeling and sculpting',y:2025,cat:['3d'],tools:'Blender',img:'img/pj-fairy.jpg',alt:'Sculpted 3D bust of a fairy with long hair woven with vines and small butterfly wings, shown in the Blender viewport',ar:'670/498',
+  d:['A sculpted 3D character: a fairy with butterfly wings and vines growing through her hair.']},
+ 
+ {id:'benevolence-malevolence',links:[['View the full project','https://alinaparkportfolio.framer.website/yellow-black']],note:'lit from inside',x:'24%',y0:'960px',w:'26%',r:'-3deg',nx:'2%',ny:'102%',t:'Benevolence and Malevolence',tag:'light, fractured',m:'Multimedia installation',y:2023,cat:['art'],tools:'Self-dyed hanji paper, wood frames, LED, acrylic',img:'img/pj-benevolence.jpg',alt:'Layered panels of self-dyed yellow and black hanji paper with torn edges, lit from within by small LED lights',ar:'597/498',
+  d:['An exploration of good and evil coexisting within humanity, built from layered compositions of self-dyed Korean hanji paper with integrated LED light.','Torn edges and contrasting dark and luminous surfaces hold opposing forces together rather than apart. The light is never dominant or pure but filtered and fractured by darker layers, suggesting an unconscious desire to seek illumination even in complexity.','Hanji\'s translucency diffuses the light unevenly, emphasizing imperfection, vulnerability and transition: darkness and light continuously shape and define one another.']},
+ {id:'warm-place',links:[['View the full project','https://alinaparkportfolio.framer.website/hanji']],note:'home, in paper',x:'68%',y0:'920px',w:'18%',r:'3deg',nx:'2%',ny:'102%',t:'A Warm Place to Return',tag:'home, glowing',m:'Multimedia painting',y:2023,cat:['art'],tools:'Korean hanji paper, starch glue, acrylic, watercolor, artificial leaves',img:'img/pj-warm-place.jpg',alt:'Relief painting in crumpled hanji paper of an apartment tower seen from below, with warm yellow windows and leafy branches in the foreground',ar:'478/617',
+  d:['Inspired by Don\'t Look Up, this work reimagines the place I would ultimately return to, my childhood home, as a quiet refuge from uncertainty. The apartment rises like a preserved memory, its warm windows holding family, care and belonging against the darkness and rigid city around it.','Korean hanji paper is layered, torn and sculpted into architecture and organic forms, so the image sits between painting and relief, as fragile and resilient as memory itself. The warm light inside suggests life quietly continuing, and home as an emotional anchor that stays steady while the world outside feels unstable.']},
+ {id:'humanity-preserves',note:'keep the feeling',x:'8%',y0:'1400px',w:'26%',r:'-2deg',nx:'2%',ny:'102%',video:'vid/humanity.mp4',links:[],t:'humanity preserves.',tag:'keep the feeling',m:'Multimedia motion graphic',y:2023,cat:['motion','3d'],tools:'Cinema 4D, Adobe Photoshop, After Effects',img:'img/pj-humanity.jpg',alt:'A retro monitor showing a glowing heart-shaped Earth, with letter cubes spelling technology tumbling around it',ar:'1920/1080',c:'8 / span 5',o:'70px',
+  d:['As AI begins to evaluate and judge the value of people, we grow used to its convenience and accept its dominance instead of questioning it. The greater risk is not inaccurate output but excessive trust that lets technology override human judgment.','A short motion graphic made in After Effects and Cinema 4D, with a colorful orb inspired by Inside Out (2015) standing for our capacity for emotion. It argues that emotional awareness is what we most need to preserve in an era of rapid technological change.']},
+ {id:'communication-technology',note:'posters that move',x:'56%',y0:'1440px',w:'26%',r:'2deg',nx:'2%',ny:'102%',video:'vid/comm.mp4',links:[],t:'Communication and Technology Trend',tag:'iHuman',m:'Motion graphic poster series',y:2023,cat:['motion'],tools:'Cinema 4D, Adobe Photoshop, Illustrator, After Effects',img:'img/pj-comm-tech.jpg',alt:'Animated poster with a vertical Korean-English title and an illustrated woman with headphones beside three retro pagers on a screen',ar:'1920/1080',c:'1 / span 6',o:'0px',fav:1,
+  d:['An animated poster series made in Cinema 4D and After Effects that follows the evolution of communication technology from the late nineteenth century into speculative futures. The themes are global, but the series is grounded in South Korea\'s technological pace, told through Korean typography and characters styled with the fashion of each era.','It moves from personal computing in the 1990s through early social platforms in the 2000s and the algorithmic culture of the 2010s. The final poster, iHuman, looks ahead to deeper dependence and an immersive, efficiency-driven, holographic way of living.']},
+];
+const RM0=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blob='<svg class="bl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 70C10 50 30 22 52 26s34 18 28 40-48 26-60 4z" fill="currentColor"/></svg>';
+const ph=(tone,ar,label,src,alt)=>`<span class="ph ${tone}" style="--ar:${ar}" data-label="${src?'':esc(label)}">${src?`<img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy">`:''}</span>`;
+const xo=o=>{const T=(t,i)=>`<span class="xo-t ${i?'in':'out'}" aria-hidden="true" style="--tx:${t.tx};--ty:${t.ty};--fs:${t.fs};--r:${t.r||0}deg">${esc(t.t)}</span>`;return `<div class="xo"><div class="xo-in" style="--h:${o.h}">${o.texts.map(t=>T(t,0)).join('')}<div class="xo-img${o.lace?' lace':''}" style="--x:${o.img.x};--y:${o.img.y};--w:${o.img.w};--hh:${o.img.hh}">${ph(o.img.tone,'auto',o.img.label,o.img.src,o.img.alt)}${o.texts.map(t=>T(t,1)).join('')}</div>${(o.extras||[]).map(e=>`<div class="xo-ex" style="--x:${e.x};--y:${e.y};--w:${e.w};rotate:${e.r||0}deg">${ph(e.tone||'t4',e.ar,e.label,e.src,e.alt)}${e.cap?`<span class="cap-t">${esc(e.cap)}</span>`:''}</div>`).join('')}</div></div>`};
+const byId=id=>WORKS.find(w=>w.id===id)||FUN.find(w=>w.id===id);
+
+/* home map: frames over the main visual */
+const MAP=[['The Pulse of the Waves','','#w-pulse-of-the-waves','20%','13%','16%','t1','img/pj-pulse.jpg'],['ASAP','','#w-asap','60%','5%','15%','t2','img/pj-asap.jpg'],["Angel's Subject",'','#w-angels-subject','64%','39%','15%','t4','img/pj-angel.jpg'],['NO:DE Atelier','','#portfolio','19%','47%','16%','t2','img/node-atelier-wonder.jpg'],['X / Y / Z','','#w-xyz','57%','64%','15%','t1','img/pj-xyz.jpg']];
+document.getElementById('mapin').insertAdjacentHTML('beforeend',MAP.map(([lb,f,h,x,y,w,t,src],i)=>`<a class="fr mapw" href="${h}"${f?` data-f="${f.toLowerCase()}"`:''} style="--x:${x};--y:${y};--w:${w}"><span class="num">${i+1}</span>${ph(t,'16/9','',src,'')}<span class="lb">${lb}</span></a>`).join(''));
+document.getElementById('abxo').innerHTML=xo({h:118,img:{x:12,y:14,w:78,hh:98,tone:'t3',label:''},texts:[{t:'Alina',tx:0,ty:4,fs:30,r:-6},{t:'Park',tx:34,ty:86,fs:30,r:-6}]});
+document.querySelector('#abxo .xo-img .ph').insertAdjacentHTML('afterbegin','<img src="img/me.jpg" alt="Portrait of Alina Park" style="object-position:50% 40%">');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)setTimeout(()=>chips.querySelector(`[data-k="${a.dataset.f}"]`)?.click(),30)});
+/* portfolio: main pieces that open externally */
+const PF=[
+ {id:'pf-node-atelier',t:'NO:DE Atelier',kind:'Website',url:'https://eunueuneu.github.io/node-atelier/#enter',spread:{note:'ψ = 0. The node of a wave function, the point where a wave falls still.',items:[
+  {src:'img/node-atelier-wonder.jpg',ar:'1400/792',x:0,y:0,w:34,cap:'Wonder lobby',alt:'Wonderland-inspired lobby drawn in blue ink: a teacup seat, mushroom tables, a hanging pocket watch and sweeping staircases'},
+  {src:'img/node-maker.jpg',ar:'980/1400',x:34,y:0,w:9.6,cap:'Maker floors',alt:'Section through the maker floors: textile studio, sewing room, ceramics workshop and a lounge of soft seating'},
+  {src:'img/node-gallery.jpg',ar:'1400/792',x:50,y:0,w:18,cap:'Gallery',alt:'Gallery corridor with transparent bubble rooms for photography and exhibition'},
+  {src:'img/node-dream.jpg',ar:'1400/792',x:21,y:38.5,w:22,cap:'Dream room',alt:'A dreamlike rest room with draped canopies, a carousel mobile and plush cushions'},
+  {src:'img/node-ocean.jpg',ar:'1045/1400',x:82,y:28,w:18,cap:'Ocean atrium',alt:'Ocean-themed atrium with jellyfish lights, coral and shell-shaped seats along curving balconies'}],title:11.5,text:{x:54,y:21.5,w:24}},light:1,collage:{h:94,ty:5.5,fr:'left:-12px;right:auto;top:85cqw',main:{x:1,y:14,w:60,hh:33.9,src:'img/node-atelier-wonder.jpg',alt:'Wonderland-inspired lobby drawn in blue ink: a teacup seat, mushroom tables, a hanging pocket watch and sweeping staircases'},ex:[
+  {x:68,y:3,w:28,ar:'980/1400',r:2,src:'img/node-maker.jpg',alt:'Section through the maker floors: textile studio, sewing room, ceramics workshop and a lounge of soft seating'},
+  {x:39,y:47,w:25,ar:'1045/1400',r:-2,src:'img/node-ocean.jpg',alt:'Ocean-themed atrium with jellyfish lights, coral and shell-shaped seats along curving balconies'},
+  {x:3,y:57,w:33,ar:'1400/792',r:1.5,src:'img/node-dream.jpg',alt:'A dreamlike rest room with draped canopies, a carousel mobile and plush cushions'},
+  {x:66,y:58,w:32,ar:'1400/792',r:-1.5,src:'img/node-gallery.jpg',alt:'Gallery corridor with transparent bubble rooms for photography and exhibition'}],
+ deco:[
+  {k:'clip',x:4,y:11.5,r:-8},{k:'clip',x:86,y:.5,r:10},{k:'clip',x:46,y:44.5,r:-4},
+  {k:'staple',x:57,y:44,r:-30},{k:'staple',x:5,y:73,r:35},{k:'staple',x:30,y:58.5,r:-20},{k:'staple',x:93,y:59.5,r:25},{k:'staple',x:69,y:74,r:-35},
+  {k:'note',t:'wonder lobby',x:13,y:50,r:-3,a:-115,ax:12,ay:50},
+  {k:'note',t:'maker floors',x:71,y:47.5,r:2,a:-80,ax:82,ay:47},
+  {k:'note',t:'ocean atrium',x:40,y:84,r:-2,a:-95,ax:50,ay:81},
+  {k:'note',t:'dream room',x:6,y:78.5,r:2,a:-70,ax:16,ay:75},
+  {k:'note',t:'gallery',x:80,y:79.5,r:-4,a:-110,ax:84,ay:76.5}]},tag:'the node of a wave',tone:'t1',y:'2025–2026',m:'Architectural concept and interactive web experience',role:'Solo project: concept, spatial planning, illustration, web design and development',d:'A speculative artist workspace designed as a living wave system. Its concept comes from the node of a wave function, ψ = 0: the point where a wave falls still and emptiness holds the greatest possibility. The architecture is one vast orbital, and the artists inside it vibrate like energy, passing the waves of creation on to one another.\nEach floor is designed around a different emotion. The site interprets how a visitor feels and guides them to the floor built to meet that emotional need. From there, they can peel back the 3D model, explore a 360° room or discover objects in the Wonder Cabinet.'},
+ {id:'pf-room-service',t:'Room Service',kind:'Game',cta:'Play online',url:'https://room-service-play.onrender.com/',spread:{note:'Taste has become copying the reference. Can you still tell the original?',fl:[[17,33],[47,55],[73,3]],items:[
+  {src:'img/rs-set.jpg',ar:'1600/1073',x:0,y:0,w:32,cap:'The full set',alt:'The Room Service set laid out on grey paper: a satin-lined box of white 3D-printed furniture surrounded by four fabric room boards in tulle, satin and crushed velvet'},
+  {src:'img/rs-rulebook.jpg',ar:'1200/1600',pos:'50% 82%',x:33.5,y:0,w:12,cap:'Rulebook',alt:'Two folded Room Service rulebooks standing behind the open box, cards tied with white ribbon in front'},
+  {src:'img/rs-box.jpg',ar:'1600/1064',x:50,y:0,w:16,cap:'The box',alt:'Close-up of the satin box filled with translucent furniture pieces, with a trend card and a score card tied in ribbon'},
+  {src:'img/rs-pieces.jpg',ar:'1600/1065',x:0,y:44,w:17,cap:'Furniture pieces',alt:'Overhead view of the furniture pieces in the box: a star rug, a ruched lamp, a lace bed and a carved chair, all in white'},
+  {src:'img/rs-sofa.jpg',ar:'1600/1071',x:19.5,y:37,w:24,cap:'Sofa, close up',alt:'A small white 3D-printed sofa with a melted, ruched surface sitting on a crushed velvet and tulle board'},
+  {src:'img/rs-table.jpg',ar:'1200/1600',x:82,y:26,w:18,cap:'Rooms in play',alt:'Room boards with tied-back curtains, a window, a lamp and a sofa, next to the ribboned card decks and the open box'}],title:13,text:{x:54,y:23,w:24}},tag:'taste, copied',tone:'t3',y:2026,m:'Tabletop game with an online version, for 2 to 4 players',d:'A board game, recreated as an online game, about what happens when taste becomes copying the reference. Players join Room Service Interiors, a design firm with impossible clients. Each round one player is the Client and the others are Designers, furnishing a room across four zones while chasing trends, spotting knockoffs and trying to win the Client over.\nEvery piece of furniture was modeled and 3D-printed in translucent white, then set on hand-made room boards of satin, tulle, lace and crushed velvet, all packed in a satin-lined box tied with white ribbon. The online version lets anyone play the game in the browser.'},
+ {id:'pf-two-kinds-of-sky',t:'Two Kinds of Sky',kind:'Film',cta:'Watch the film',soon:'Film in production',ph:'stills coming soon',tag:'for a second, we flew',tone:'t2',y:2026,m:'2D animated short film, 87 seconds',d:'A goldfish and a butterfly, each longing for the other\'s world. Built on sensory ecology, the idea that every creature lives inside its own sensed world, the film moves through a bird\'s sky, a dragonfly\'s eyes, an ant\'s disaster and an underwater world turned upside down.\nIn 58 shots it follows two failed attempts to reach each other, one miraculous leap and a single shared second in the air, before gravity returns. In the final shot the camera turns 180 degrees and the goldfish is flying too: the water was always its sky.\nThey could never share a world. But for one second, they shared the sky.'},
+ {id:'pf-tender-machines',t:'What if nature was handmade?',kind:'PDF',cta:'Read the PDF',soon:'PDF coming soon',tag:'tender machines',tone:'t4',y:2026,m:'Kinetic object series',ph:'object photos coming soon',d:'Five small hand-cranked machines that manufacture natural phenomena out of ripe fruit, fresh flowers and hand-stitched white fabric. The PDF documents the making of each machine.',list:[['No. 01','The Moon Elevator','pear, green grapes, orchid'],['No. 02','The Sunset Composer','grapefruit, blood orange, lemon'],['No. 03','The Wind Orchestra','chamomile, dill, wild grass'],['No. 04','The Migration Machine','magnolia petals, seeds'],['No. 05','The Rain Loom','green grapes, baby\'s breath']]}
+];
+const ext='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+document.getElementById('pfidx').innerHTML=PF.map((p,i)=>`<a href="#${p.id}" data-jump="${p.id}"><span class="num">${i+1}</span>${esc(p.t)}</a>`).join('');
+const txt=(p,v,noT)=>`${noT?'':`<h3>${esc(p.t)}</h3>`}<dl class="meta">${p.y?`<dt>Year</dt><dd>${p.y}</dd>`:''}<dt>Medium</dt><dd>${esc(p.m)}</dd><dt>Format</dt><dd>${p.kind}</dd></dl>${p.d.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}<a class="pf-cta" href="${esc(p.url)}" target="_blank" rel="noopener">${v}${ext}</a>`;
+const spread=(p,i,v)=>{const S=p.spread,b=p.kind==='PDF'?'open PDF':p.kind==='Game'?'play':'visit site';return `<article class="pf sp" id="${p.id}"><div class="sp-page">
+ <span class="sp-hd" aria-hidden="true"><span class="num">${i+1}</span>${esc(p.t)}, ${p.kind}</span>
+ ${S.items.map(it=>`<a class="sp-it pf-cover" href="${esc(p.url)}" target="_blank" rel="noopener" data-b="${b}" style="--x:${it.x};--y:${it.y};--w:${it.w}${it.pos?`;--op:${it.pos}`:''}" aria-label="${esc(it.cap)}, ${esc(p.t)}: ${v} (opens in a new tab)">${ph('t4',it.ar,'',it.src,it.alt)}</a>`).join('')}
+ <p class="sp-note">${esc(S.note)}</p>${(S.fl||[[6,47],[47,50],[73,3]]).map(f=>`<svg class="fl dk" style="left:${f[0]}cqw;top:${f[1]}cqw" aria-hidden="true"><use href="#flw"/></svg>`).join('')}
+ <h3 class="sp-title" style="--x:${S.text.x};--y:${S.title}">${esc(p.t)}</h3>
+ <div class="sp-txt" style="--x:${S.text.x};--y:${S.text.y};--w:${S.text.w}">${txt(p,v,1)}</div>
+ <span class="sp-pg l" aria-hidden="true">${String(i*2+1).padStart(2,'0')}</span><span class="sp-pg r" aria-hidden="true">${String(i*2+2).padStart(2,'0')}</span>
+</div></article>`};
+document.getElementById('pflist').innerHTML=PF.map((p,i)=>{const v=p.cta||(p.kind==='PDF'?'Read the PDF':'Visit the website');const L=p.url?'a':'div';if(p.spread)return spread(p,i,v);return `<article class="pf${p.light?' light':''}" id="${p.id}">
+ <${L} class="pf-cover${p.url?'':' nolink'}"${p.url?` href="${esc(p.url)}" target="_blank" rel="noopener" data-b="${p.kind==='PDF'?'open PDF':'visit site'}" aria-label="${esc(p.t)}: ${v} (opens in a new tab)"`:''}>${p.collage?xo({h:p.collage.h,img:{...p.collage.main,tone:p.tone,label:''},texts:[{t:p.tag,tx:2,ty:p.collage.ty,fs:8.2,r:-4}],extras:p.collage.ex}):xo({h:(p.hh||62)+10,img:{x:0,y:8,w:100,hh:p.hh||62,tone:p.tone,label:p.ph||'cover image 16:10'},texts:[{t:p.tag,tx:3,ty:p.light?2.2:3.5,fs:11,r:-4}]})}${p.collage&&p.collage.deco?p.collage.deco.map(d=>d.k==='clip'?`<svg class="dk-clip" style="left:${d.x}cqw;top:${d.y}cqw;rotate:${d.r}deg" aria-hidden="true"><use href="#clip"/></svg>`:d.k==='staple'?`<span class="dk-staple" style="left:${d.x}cqw;top:${d.y}cqw;rotate:${d.r}deg" aria-hidden="true"></span>`:`<span class="dk-note" style="left:${d.x}cqw;top:${d.y}cqw;rotate:${d.r}deg" aria-hidden="true">${esc(d.t)}</span><svg class="dk-arw" style="left:${d.ax}cqw;top:${d.ay}cqw;rotate:${d.a}deg" aria-hidden="true"><use href="#arrow"/></svg>`).join(''):''}<span class="fr" aria-hidden="true"${p.collage?` style="${p.collage.fr}"`:''}><span class="num">${i+1}</span><span class="lb">${p.kind}</span></span></${L}>
+ <div class="pf-txt"><h3>${esc(p.t)}</h3><dl class="meta">${p.y?`<dt>Year</dt><dd>${p.y}</dd>`:''}<dt>Medium</dt><dd>${esc(p.m)}</dd><dt>Format</dt><dd>${p.kind}</dd></dl>${p.d.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}${p.list?`<ol class="pf-list">${p.list.map(l=>`<li><span>${esc(l[0])}</span><b>${esc(l[1])}</b><i>${esc(l[2])}</i></li>`).join('')}</ol>`:''}${p.url?`<a class="pf-cta" href="${esc(p.url)}" target="_blank" rel="noopener">${v}${ext}</a>`:`<span class="pf-cta soon" aria-disabled="true">${esc(p.soon||'Coming soon')}</span>`}</div>
+</article>`}).join('');
+document.getElementById('pfidx').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:RM0?'auto':'smooth'})});
+const bubble=document.getElementById('bubble');
+document.getElementById('pflist').addEventListener('pointermove',e=>{const c=e.target.closest('.pf-cover');if(c&&e.pointerType==='mouse'){bubble.textContent=c.dataset.b;bubble.classList.add('on');bubble.style.transform=`translate(${e.clientX}px,${e.clientY}px)`}else{bubble.classList.remove('on')}});
+document.getElementById('pflist').addEventListener('pointerleave',()=>bubble.classList.remove('on'));
+/* works index */
+{const CM={interactive:'media',generative:'media',motion:'media',film:'media','3d':'3d',design:'design',art:'design'};const LB={'3d':'3D',media:'media art',design:'design',client:'client'};WORKS.concat(FUN).forEach(w=>{const c=[...new Set(w.cat.map(c=>CM[c]||c).concat(w.client?['client']:[]))];w.lb=LB[c.find(x=>x!=='client')||c[0]]||'';if(c.includes('client'))w.lb='client';w.cat=c.includes('client')?['client']:['personal']})}
+const cats=[['personal','Personal'],['client','Client']];
+const chips=document.getElementById('chips'),idx=document.getElementById('idx');
+chips.innerHTML=cats.filter(([k])=>WORKS.some(w=>w.cat.includes(k))).map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k==='personal'}">${l}</button>`).join('');
+idx.innerHTML=WORKS.map((w,i)=>`<a class="wk${w.light?' light':''}" data-cat="${w.cat.join(' ')}" href="#w-${w.id}" style="--c:${w.c};--o:${w.o}"><span style="position:relative;display:block;container-type:inline-size">${ph(w.tone||'t4',w.ar,'image '+w.ar.replace('/',':'),w.img,w.alt)}<span class="tag script" aria-hidden="true">${esc(w.tag)}</span><span class="fr" aria-hidden="true"><span class="num">${i+1}</span><span class="lb">${esc(w.lb)}</span></span></span><span class="cap"><b><span class="num">${String(i+1).padStart(2,'0')}</span><span class="tt">${esc(w.t)}</span></b><span>${esc(w.m)}, ${w.y}</span></span></a>`).join('');
+idx.querySelectorAll('.wk').forEach(a=>{const w=WORKS.find(x=>'#w-'+x.id===a.getAttribute('href'));if(!w||!w.video||RM0)return;const box=a.querySelector('.ph');let v=null;a.addEventListener('mouseenter',()=>{if(!matchMedia('(hover:hover)').matches)return;v=document.createElement('video');v.className='hv';v.src=w.video;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;box.appendChild(v);v.play().catch(()=>{})});a.addEventListener('mouseleave',()=>{if(v){v.remove();v=null}})});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));idx.querySelectorAll('.wk').forEach(a=>{const show=a.dataset.cat.split(' ').includes(k);a.style.display=show?'':'none';a.style.marginTop=k==='personal'?'':'0px'});let n=0;idx.querySelectorAll('.wk').forEach(a=>{if(a.style.display==='none')return;n++;a.querySelectorAll('.num').forEach(x=>x.textContent=String(n).padStart(2,'0'))})});
+chips.querySelector('[data-k=personal]')?.click();
+
+/* for fun board */
+const board=document.getElementById('board');
+const clipS=i=>`<svg class="clip" style="left:${20+i*9%50}%"><use href="#clip"/></svg>`;
+const hhOf=f=>{const [a,b]=f.ar.split('/').map(Number);return +(100*b/a).toFixed(2)};
+const catLb=f=>f.lb;
+const STY=[
+ (f,i)=>`<div class="print">${ph('t4',f.ar,'',f.img,f.alt)}</div>${clipS(i)}`,
+ (f,i)=>`<div class="print" style="position:relative">${ph('t4',f.ar,'',f.img,f.alt)}<span class="fr fr-c"><span class="num">${i+1}</span><span class="lb">${catLb(f)}</span></span></div>`,
+ (f,i)=>{const hh=hhOf(f);return xo({h:hh+15,img:{x:0,y:14,w:100,hh,tone:'t4',label:'',src:f.img,alt:f.alt},texts:[{t:f.tag,tx:-6,ty:2,fs:Math.min(26,190/f.tag.length),r:-8}]})},
+ (f,i)=>`<div class="print lace" style="position:relative">${ph('t4',f.ar,'',f.img,f.alt)}</div>`,
+ (f,i)=>`<span class="fr fr-w"><span class="num">${i+1}</span>${ph('t4',f.ar,'',f.img,f.alt)}<span class="lb">${esc(f.t)}</span></span><span class="tape"></span>`,
+ (f,i)=>{const hh=hhOf(f);return xo({h:hh+22,img:{x:4,y:6,w:96,hh:hh*.96,tone:'t4',label:'',src:f.img,alt:f.alt},texts:[{t:f.tag,tx:20,ty:6+hh*.96-10,fs:Math.min(28,200/f.tag.length),r:-6}]})+clipS(i)}
+];
+{const OV=new Set(['how-are-you','be-green','ucla-ukv','warm-place']);
+const NP=[['106%','62%'],['8%','104%'],['106%','55%'],['0%','104%'],['106%','55%'],['8%','104%'],['106%','55%'],['0%','104%']];
+const U=new Set([1,4]);
+board.innerHTML=FUN.map((w,i)=>`<a class="wk" href="#w-${w.id}"><span style="position:relative;display:block;container-type:inline-size">${ph('t4',w.ar,'',w.img,w.alt)}</span><span class="cap"><b><span class="num">${String(i+1).padStart(2,'0')}</span><span class="tt">${esc(w.t)}</span></b><span>${esc(w.m)}, ${w.y}</span></span></a>`).join('');
+board.querySelectorAll('.wk').forEach(a=>{const w=FUN.find(x=>'#w-'+x.id===a.getAttribute('href'));if(!w||!w.video||RM0)return;const box=a.querySelector('.ph');let v=null;a.addEventListener('mouseenter',()=>{if(!matchMedia('(hover:hover)').matches)return;v=document.createElement('video');v.className='hv';v.src=w.video;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;box.appendChild(v);v.play().catch(()=>{})});a.addEventListener('mouseleave',()=>{if(v){v.remove();v=null}})});}
+
+/* drag (desktop only) */
+const wide=()=>matchMedia('(min-width:900px)').matches;let z=10;
+document.querySelectorAll('.drag').forEach(el=>{
+ let sx=0,sy=0,ox=0,oy=0,down=false,moved=false;
+ el.addEventListener('pointerdown',e=>{if(!wide()||e.button>0)return;down=true;moved=false;sx=e.clientX;sy=e.clientY;ox=+(el.dataset.dx||0);oy=+(el.dataset.dy||0);el.style.zIndex=++z});
+ el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)>5){moved=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}if(moved){el.dataset.dx=ox+dx;el.dataset.dy=oy+dy;el.style.translate=`${ox+dx}px ${oy+dy}px`}});
+ el.addEventListener('pointerup',()=>{down=false});
+ el.addEventListener('dragstart',e=>e.preventDefault());
+ el.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
+});
+const rnd=(a)=>(Math.random()*2-1)*a;
+if(0)document.getElementById('shuffle').addEventListener('click',()=>board.querySelectorAll('.piece').forEach(p=>{const dx=Math.round(rnd(60)),dy=Math.round(rnd(50));p.dataset.dx=dx;p.dataset.dy=dy;p.style.translate=wide()?`${dx}px ${dy}px`:'';}));
+if(0)document.getElementById('tidy').addEventListener('click',()=>board.querySelectorAll('.piece').forEach(p=>{p.dataset.dx=0;p.dataset.dy=0;p.style.translate='';p.style.rotate=''}));
+
+/* detail */
+const detail=document.getElementById('detail');
+let clipIO=null;
+function wireClips(){detail.querySelectorAll('.gimg').forEach(b=>b.addEventListener('click',()=>{const o=document.createElement('div');o.className='lbx';o.setAttribute('role','dialog');o.setAttribute('aria-label',b.getAttribute('aria-label'));o.innerHTML=`<img src="${b.dataset.full}" alt=""><p>${b.querySelector('.cap').textContent}   click or press Esc to close</p>`;const close=()=>{o.remove();document.removeEventListener('keydown',k);b.focus()};const k=e=>{if(e.key==='Escape')close()};o.addEventListener('click',close);document.addEventListener('keydown',k);document.body.appendChild(o)}));const main=document.getElementById('dmain');if(clipIO)clipIO.disconnect();const cl=[...detail.querySelectorAll('.clp')];if(!main||!cl.length)return;
+ clipIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&!RM0)v.play().catch(()=>{});else v.pause()}),{threshold:.35});cl.forEach(b=>clipIO.observe(b));
+ const orig=main.getAttribute('src');
+ cl.forEach(b=>b.addEventListener('click',()=>{const src=b.dataset.src,cur=main.getAttribute('src');const swapTo=cur===src?orig:src;main.setAttribute('src',swapTo);main.play().catch(()=>{});
+  cl.forEach(x=>x.classList.toggle('on',x.dataset.src===swapTo&&swapTo!==orig));
+  main.closest('.dvid').scrollIntoView({behavior:RM0?'auto':'smooth',block:'center'})}));
+}
+function renderDetail(id){
+ const isFun=!WORKS.some(w=>w.id===id),list=isFun?FUN:WORKS,i=list.findIndex(w=>w.id===id);if(i<0)return false;
+ const w=list[i],prev=list[(i-1+list.length)%list.length],next=list[(i+1)%list.length];
+ const tag=w.tag||w.note,d=w.d||[];
+ const meta=[['Year',w.y],['Medium',w.m],['Tools',w.tools],['Role',w.role],['Course',w.course]].filter(m=>m[1]);
+ detail.innerHTML=`<svg class="fl dk" style="right:0;top:28px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="left:50%;bottom:40px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl dk" style="right:38%;top:60px" aria-hidden="true"><use href="#flw"/></svg><a class="back" href="#${isFun?'play':'works'}">Back to ${isFun?'for fun':'projects'}</a>
+ <div class="dh"><h2>${esc(w.t)}</h2><dl class="meta">${meta.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+ ${w.gallery?`<div class="dvid"><img class="dhero" src="${esc(w.img)}" alt="${esc(w.alt)}"></div>${w.gallery.map(g=>`<section class="dclips" aria-label="${esc(g.t)}"><div class="dclips-h"><svg class="fli" aria-hidden="true"><use href="#flw"/></svg><span class="script">${esc(g.t)}</span></div><div class="cg" style="--gc:${g.cols}">${g.items.map((c,k)=>`<button type="button" class="clp gimg" data-full="${esc(c[0])}" aria-label="Open ${esc(c[1])}"><span class="cv"><img src="${esc(c[0])}" alt="${esc(c[1])}" loading="lazy"></span><span class="cap type"><b>( ${String(k+1).padStart(2,'0')} )</b> ${esc(c[1])}</span></button>`).join('')}</div></section>`).join('')}`:w.video?`<div class="dvid"><video src="${esc(w.video)}" poster="${esc(w.img||'')}" controls playsinline muted loop autoplay preload="metadata" aria-label="${esc(w.t)} video" id="dmain"></video></div>${(w.clips||[]).length?`<section class="dclips" aria-label="More clips from ${esc(w.t)}"><div class="dclips-h"><svg class="fli" aria-hidden="true"><use href="#flw"/></svg><span class="script">${esc(w.clipsTitle||'more frames')}</span><span class="type">( ${w.clips.length} ${w.clips.length>1?'clips':'clip'}, tap to play above )</span></div><div class="cg">${w.clips.map((c,k)=>`<button type="button" class="clp" data-src="${esc(c[0])}" data-cap="${esc(c[1])}"><span class="cv"><video src="${esc(c[0])}#t=0.5" muted loop playsinline preload="metadata" aria-hidden="true"></video></span><span class="cap type"><b>( ${String(k+1).padStart(2,'0')} )</b> ${esc(c[1])}</span></button>`).join('')}</div></section>`:''}`:w.img?(()=>{const [aw0,ah0]=w.ar.split('/').map(Number),port=ah0>aw0,aw=1280,ah=720,hh=56.25;return `<div class="${port?'fitc':''}" style="max-width:960px">${xo({h:hh+12,img:{x:0,y:10,w:100,hh,tone:'t4',label:'',src:w.img,alt:w.alt},texts:[{t:tag,tx:3,ty:3,fs:Math.min(12,160/tag.length),r:-4}]})}</div>`})():xo({h:70,lace:1,img:{x:0,y:12,w:100,hh:56,tone:w.tone,label:'main image or video'},texts:[{t:tag,tx:4,ty:4.5,fs:14,r:-4}],extras:[{x:3,y:46,w:13,ar:'1/1',tone:'t4',label:'still'},{x:14.5,y:52,w:10,ar:'3/4',tone:'t3',label:'still'},{x:83,y:38,w:14,ar:'4/5',tone:'t2',label:'detail'}]})}
+ ${w.img?`<div class="dbody"><div>${d.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="dlinks">${(w.links||[]).map((l,k)=>`<a class="pf-cta${k?' ghost':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}${ext}</a>`).join('')}</div></div>`:`<div class="dbody"><div>${d.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div style="position:relative;max-width:360px;rotate:2deg"><div class="print">${ph(w.tone==='t3'?'t2':'t3','4/5','process 4:5')}</div><svg class="clip"><use href="#clip"/></svg></div></div>
+ <div class="trio">${['sketch','detail','installed'].map((c,k)=>`<figure>${ph(['t4','t1','t2'][k],k===1?'3/4':'1/1',c)}<figcaption class="hand">${c}</figcaption></figure>`).join('')}</div>`}
+ <nav class="pn" aria-label="More work"><a href="#w-${prev.id}"><span>Previous</span>${esc(prev.t)}</a><a href="#w-${next.id}"><span>Next</span>${esc(next.t)}</a></nav>`;
+ document.title=w.t+' · Alina Park';wireClips();return true;
+}
+
+/* ticker */
+const TK=['Architecture','3D Modeling','Animation','Graphic Design','Character Design','Real-Time Development','Spatial Design','Generative Art','Brand Design','Illustration','Storyboarding','Coding'];
+const tkOne=TK.map(t=>`<span>${t}<svg aria-hidden="true"><use href="#star"/></svg></span>`).join('');
+document.getElementById('tick').innerHTML=tkOne+tkOne;
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 3D point clouds: shared factory */
+const N3=5200;
+const T3=window.THREE;
+const rnd3=()=>Math.random();
+const SH={
+ knot:()=>{const g=new T3.TorusKnotGeometry(1.3,.42,500,48,2,3),p=g.attributes.position.array,c=p.length/3,o=new Float32Array(N3*3);for(let i=0;i<N3;i++){const k=(rnd3()*c|0)*3;o[i*3]=p[k];o[i*3+1]=p[k+1];o[i*3+2]=p[k+2]}return o},
+ sphere:()=>{const o=new Float32Array(N3*3),g=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N3;i++){const y=1-2*(i+.5)/N3,r=Math.sqrt(1-y*y),t=g*i,R=1.75;o[i*3]=Math.cos(t)*r*R;o[i*3+1]=y*R;o[i*3+2]=Math.sin(t)*r*R}return o},
+ star:()=>{const o=new Float32Array(N3*3),seg=Math.PI/5;for(let i=0;i<N3;i++){const th=rnd3()*Math.PI*2,idx=Math.floor(th/seg),a=(th-idx*seg)/seg,r0=idx%2?.85:2.1,r1=idx%2?2.1:.85,edge=r0+(r1-r0)*a,surf=rnd3()<.55,f=surf?1:Math.sqrt(rnd3()),an=th+Math.PI/2;o[i*3]=Math.cos(an)*edge*f;o[i*3+1]=Math.sin(an)*edge*f;o[i*3+2]=(rnd3()<.5?-1:1)*(1-f)*.7*(surf?rnd3():1)}return o},
+ name:()=>{const c=document.createElement('canvas'),W=640,H=300;c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';x.font='300 250px "Inter Tight", Arial, sans-serif';x.fillText('A*P',W/2,H/2+10);const d=x.getImageData(0,0,W,H).data,hit=[];for(let y=0;y<H;y+=2)for(let X=0;X<W;X+=2)if(d[(y*W+X)*4+3]>128)hit.push(X,y);const o=new Float32Array(N3*3),n=hit.length/2||1;for(let i=0;i<N3;i++){const k=(rnd3()*n|0)*2;o[i*3]=(hit[k]-W/2)/W*4.6;o[i*3+1]=-(hit[k+1]-H/2)/W*4.6;o[i*3+2]=(rnd3()-.5)*.55}return o},
+ room:()=>{const o=new Float32Array(N3*3),s=1.3,E=[[[-1,-1,-1],[1,-1,-1]],[[-1,1,-1],[1,1,-1]],[[-1,-1,1],[1,-1,1]],[[-1,1,1],[1,1,1]],[[-1,-1,-1],[-1,1,-1]],[[1,-1,-1],[1,1,-1]],[[-1,-1,1],[-1,1,1]],[[1,-1,1],[1,1,1]],[[-1,-1,-1],[-1,-1,1]],[[1,-1,-1],[1,-1,1]],[[-1,1,-1],[-1,1,1]],[[1,1,-1],[1,1,1]]];for(let i=0;i<N3;i++){const r=rnd3();let p;if(r<.45){const e=E[i%12],t=rnd3();p=e[0].map((v,j)=>v+(e[1][j]-v)*t)}else if(r<.75){p=[rnd3()*2-1,-1,rnd3()*2-1]}else if(r<.88){p=[-1,rnd3()*2-1,rnd3()*2-1]}else{const t=rnd3(),b=[[-.3,-1,.1],[.5,-1,.1],[.5,-.4,.1],[-.3,-.4,.1]],k=(rnd3()*4)|0,q=b[k],w=b[(k+1)%4];p=[q[0]+(w[0]-q[0])*t,q[1]+(w[1]-q[1])*t,q[2]+(rnd3()-.5)*.8]}o[i*3]=p[0]*s;o[i*3+1]=p[1]*s;o[i*3+2]=p[2]*s}return o},
+ flower:()=>{const o=new Float32Array(N3*3);for(let i=0;i<N3;i++){const L=i%3,k=[5,5,3][L],sc=[2,1.35,.7][L],rot=[0,.3,.6][L],th=rnd3()*Math.PI*2,pet=Math.abs(Math.cos(k*th/2)),f=Math.sqrt(rnd3()),r=pet*sc*f;o[i*3]=Math.cos(th+rot)*r;o[i*3+2]=Math.sin(th+rot)*r;o[i*3+1]=r*r*.18-.6+L*.15;if(i%17===0){const t=rnd3();o[i*3]=Math.sin(t*3)*.08;o[i*3+2]=0;o[i*3+1]=-.6-t*1.6}}return o},
+ wave:()=>{const o=new Float32Array(N3*3),g=Math.ceil(Math.sqrt(N3));for(let i=0;i<N3;i++){o[i*3]=((i%g)/g-.5)*3.6;o[i*3+2]=(Math.floor(i/g)/g-.5)*3.6;o[i*3+1]=0}return o}
+};
+function cloud(cv,wrap,shapes,o){
+ const T=T3,R3=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R3.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||32,1,.1,100);cam.position.z=o.z||8;
+ let cur=0;const live=new Float32Array(N3*3);
+ const geo=new T.BufferGeometry(),pos=new Float32Array(shapes[0].pts);geo.setAttribute('position',new T.BufferAttribute(pos,3));
+ const dot=document.createElement('canvas');dot.width=dot.height=64;const dc=dot.getContext('2d'),gr=dc.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');dc.fillStyle=gr;dc.fillRect(0,0,64,64);
+ const mat=new T.PointsMaterial({size:o.size||.06,map:new T.CanvasTexture(dot),transparent:true,depthWrite:false});
+ const setCol=()=>mat.color.set(getComputedStyle(document.body).color);setCol();
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setCol);new MutationObserver(setCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ const pts=new T.Points(geo,mat),grp=new T.Group();grp.add(pts);scene.add(grp);
+ const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(fit);ro.observe(cv);
+ let od=false,om=false,ox=0,oy=0,vx=RM?0:.004,vy=0,hx=0,hy=0,run=false,t=0;
+ wrap.addEventListener('pointerdown',e=>{od=true;om=false;ox=e.clientX;oy=e.clientY;try{wrap.setPointerCapture(e.pointerId)}catch(_){}});
+ wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect();hx=(e.clientX-r.left)/r.width-.5;hy=(e.clientY-r.top)/r.height-.5;if(!od)return;const dx=e.clientX-ox,dy=e.clientY-oy;if(Math.abs(dx)+Math.abs(dy)>4)om=true;vx=dx*.0025;vy=dy*.0025;grp.rotation.y+=vx;grp.rotation.x+=vy;ox=e.clientX;oy=e.clientY});
+ wrap.addEventListener('pointerup',()=>{if(!om&&o.onTap)o.onTap();od=false});
+ wrap.addEventListener('pointerleave',()=>{hx=hy=0});
+ const io=new IntersectionObserver(es=>{run=es[0].isIntersecting});io.observe(cv);
+ const loop=()=>{requestAnimationFrame(loop);if(!run)return;t+=.016;const S=shapes[cur];let tg=S.pts;
+  if(S.live){S.live(S.pts,live,t,hx,hy);tg=live}
+  for(let i=0;i<pos.length;i++)pos[i]+=(tg[i]-pos[i])*.07;geo.attributes.position.needsUpdate=true;
+  if(!od){grp.rotation.y+=vx;vx+=((RM?0:(S.spin??.004))-vx)*.03;vy*=.92;grp.rotation.x+=vy;grp.rotation.x+=((S.tilt||0)-grp.rotation.x)*.02}
+  pts.rotation.x+=(hy*.5-pts.rotation.x)*.05;pts.rotation.z+=(-hx*.3-pts.rotation.z)*.05;
+  const s=1+(RM?0:Math.sin(t*1.3)*.025);pts.scale.set(s,s,s);R3.render(scene,cam)};
+ loop();
+ return {go:i=>{cur=(i+shapes.length)%shapes.length},get cur(){return cur}};
+}
+
+/* who I am: hero 3D */
+const meCv=document.getElementById('me'),meW=document.getElementById('mew');
+const ME=[
+ {k:'name',lb:'me',cap:'Hi! I\'m Alina, a multidisciplinary artist.',sub:'Design Media Arts @ UCLA \'27. Tools change fast; ideas don\'t. I start every project with a concept and a story, then build it across spatial design, generative art and media art into worlds you can step into, a kind of beauty that can never be taken away.',go:['#about','','More about me'],spin:0},
+ {k:'room',lb:'3D worlds',cap:'I build spatial experiences and 3D worlds.',sub:'Worldbuilding, environments and rooms with a mood, from first block-out to final light in Blender, Cinema 4D and Rhino.',go:['#works','personal','See 3D work'],tilt:.35},
+ {k:'flower',lb:'generative',cap:'I grow generative systems and media.',sub:'Seeds, rules and noise that bloom into images, motion and sound, written in p5.js, Processing and TouchDesigner.',go:['#works','personal','See generative work'],tilt:.45},
+ {k:'wave',lb:'interactive',cap:'I make real-time media you can feel.',sub:'Installations and live visuals that answer bodies, sound and touch, bridging the screen and the physical room. Try moving your cursor.',go:['#works','personal','See interactive work'],tilt:.55,spin:0,live:(b,o,t,hx,hy)=>{for(let i=0;i<N3;i++){const x=b[i*3],z=b[i*3+2],dx=x-hx*3.6,dz=z-hy*3.6,d=Math.sqrt(dx*dx+dz*dz);o[i*3]=x;o[i*3+2]=z;o[i*3+1]=Math.sin(x*1.6+t*1.8)*.18+Math.cos(z*1.3+t*1.2)*.16+Math.exp(-d*d*.9)*.9*(hx||hy?1:0)}}},
+ {k:'star',lb:'design',cap:'And I give every world its look.',sub:'Graphic design, motion graphics, branding, illustration and characters, so each project feels like its own small universe.',go:['#works','personal','See design work']}
+];
+const meSteps=document.getElementById('mesteps'),meCap=document.getElementById('mecap'),meSub=document.getElementById('mesub'),meGo=document.getElementById('mego');
+meSteps.innerHTML=ME.map((m,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}"><span class="num">${i+1}</span>${m.lb}</button>`).join('');
+let meC=null,meTimer=null;
+const meShow=i=>{if(!meC)return;meC.go(i);const c=meC.cur;meCap.textContent=ME[c].cap;meSub.textContent=ME[c].sub;meGo.textContent=ME[c].go[2];meGo.setAttribute('href',ME[c].go[0]);if(ME[c].go[1])meGo.dataset.f=ME[c].go[1];else delete meGo.dataset.f;meSteps.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===c))};
+let meHover=false;
+const meAuto=()=>{clearInterval(meTimer);if(!RM)meTimer=setInterval(()=>{if(!meHover&&!document.hidden&&document.getElementById('v-home').classList.contains('on'))meShow(meC.cur+1)},7000)};
+const me3dEl=document.querySelector('.me3d');
+me3dEl.addEventListener('pointerenter',()=>{meHover=true});
+me3dEl.addEventListener('pointerleave',()=>{meHover=false;if(meC)meAuto()});
+meSteps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;meShow(+b.dataset.i);meAuto()});
+
+/* map 3D object */
+const cv=document.getElementById('obj'),objw=document.getElementById('objw');
+if(T3){
+ const start=()=>{
+  meC=cloud(meCv,meW,ME.map(m=>({pts:SH[m.k](),live:m.live,tilt:m.tilt,spin:m.spin})),{size:.055,onTap:()=>{meShow(meC.cur+1);meAuto()}});meAuto();
+  let mapC=null;mapC=cloud(cv,objw,['knot','star','sphere'].map(k=>({pts:SH[k]()})),{onTap:()=>mapC.go(mapC.cur+1)});
+ };
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start,start);
+}else{meCap.textContent='The 3D object could not load. Alina Park, a multidisciplinary artist.';objw.querySelector('.hand').textContent='3D object could not load'}
+
+/* routing */
+const views={home:'v-home',portfolio:'v-portfolio',works:'v-works',play:'v-play',about:'v-about'};
+function route(){
+ let h=location.hash.slice(1)||'home',v=views[h],tab=h;
+ if(h.startsWith('w-')&&renderDetail(h.slice(2))){v='v-detail';tab=WORKS.some(w=>'w-'+w.id===h)?'works':'play'}
+ else if(!v){v='v-home';tab='home'}
+ if(v!=='v-detail')document.title=tab==='home'?'Alina Park':({portfolio:'Portfolio',works:'Projects',play:'For fun',about:'About'}[tab])+' · Alina Park';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+ const nt=tab==='play'?'works':tab;
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+nt)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);route();
+}
+
+/* resume download: save through the viewer when allowed, otherwise open the PDF */
+(async()=>{try{const dl=await window.claude?.use?.('downloads');if(!dl)return;const a=document.getElementById('resume');a.addEventListener('click',async e=>{e.preventDefault();try{const buf=await (await fetch(a.getAttribute('href'))).arrayBuffer();await dl.save({filename:'Alina_Park_Resume.pdf',data:buf})}catch(err){if(!err||(err.code!=='declined'&&err.code!=='rate_limited'))window.open(a.href,'_blank','noopener')}})}catch(_){}})();
+</script>
+</body>
+</html>
