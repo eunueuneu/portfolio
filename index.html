@@ -209,6 +209,13 @@ a{color:inherit}
 .sp-txt h3{margin:0;font-weight:300;font-size:clamp(40px,11vw,64px);line-height:.95;letter-spacing:-.04em}
 .sp-txt .meta{margin:0;font-size:13px}
 .sp-txt p{margin:0;font-size:14px;line-height:1.55}
+.pf-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;align-self:flex-start}
+.sp-txt .pf-ctas{flex-wrap:nowrap;width:max-content}
+.sp-txt .pf-ctas .pf-cta{padding:0 16px;gap:8px}
+.pf-ctas .pf-cta{margin:0}
+.pf-sheet{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px;flex:none;border:1px solid var(--ink);border-radius:20px;color:var(--ink);text-decoration:none;font-size:12px;vertical-align:middle}
+.pf-sheet svg{width:10px;height:10px}
+.pf-sheet:hover{background:var(--ink);color:var(--bg)}
 .sp-txt .pf-cta{min-height:42px;padding:0 20px;font-size:14px}
 .sp-title{grid-column:1/-1;margin:8px 0 0;font-weight:300;font-size:clamp(40px,11vw,72px);line-height:.9;letter-spacing:-.05em}
 .sp-hd,.sp-pg{display:none}
@@ -502,7 +509,7 @@ document.querySelector('#abxo .xo-img .ph').insertAdjacentHTML('afterbegin','<im
 document.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)setTimeout(()=>chips.querySelector(`[data-k="${a.dataset.f}"]`)?.click(),30)});
 /* portfolio: main pieces that open externally */
 const PF=[
- {id:'pf-node-atelier',t:'NO:DE Atelier',kind:'Website',url:'https://eunueuneu.github.io/node-atelier/#enter',spread:{note:'ψ = 0. The node of a wave function, the point where a wave falls still.',items:[
+ {id:'pf-node-atelier',sheet:'files/NO_DE_Atelier_process_sheets.pdf',t:'NO:DE Atelier',kind:'Website',url:'https://eunueuneu.github.io/node-atelier/#enter',spread:{note:'ψ = 0. The node of a wave function, the point where a wave falls still.',items:[
   {src:'img/node-atelier-wonder.jpg',ar:'1400/792',x:0,y:0,w:34,cap:'Wonder lobby',alt:'Wonderland-inspired lobby drawn in blue ink: a teacup seat, mushroom tables, a hanging pocket watch and sweeping staircases'},
   {src:'img/node-maker.jpg',ar:'980/1400',x:34,y:0,w:9.6,cap:'Maker floors',alt:'Section through the maker floors: textile studio, sewing room, ceramics workshop and a lounge of soft seating'},
   {src:'img/node-gallery.jpg',ar:'1400/792',x:50,y:0,w:18,cap:'Gallery',alt:'Gallery corridor with transparent bubble rooms for photography and exhibition'},
@@ -532,7 +539,7 @@ const PF=[
 ];
 const ext='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 document.getElementById('pfidx').innerHTML=PF.map((p,i)=>`<a href="#${p.id}" data-jump="${p.id}"><span class="num">${i+1}</span>${esc(p.t)}</a>`).join('');
-const txt=(p,v,noT)=>`${noT?'':`<h3>${esc(p.t)}</h3>`}<dl class="meta">${p.y?`<dt>Year</dt><dd>${p.y}</dd>`:''}<dt>Medium</dt><dd>${esc(p.m)}</dd><dt>Format</dt><dd>${p.kind}</dd></dl>${p.d.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}<a class="pf-cta" href="${esc(p.url)}" target="_blank" rel="noopener">${v}${ext}</a>`;
+const txt=(p,v,noT)=>`${noT?'':`<h3>${esc(p.t)}</h3>`}<dl class="meta">${p.y?`<dt>Year</dt><dd>${p.y}</dd>`:''}<dt>Medium</dt><dd>${esc(p.m)}</dd><dt>Format</dt><dd>${p.kind}</dd></dl>${p.d.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}<div class="pf-ctas"><a class="pf-cta" href="${esc(p.url)}" target="_blank" rel="noopener">${v}${ext}</a>${p.sheet?`<a class="pf-sheet" href="${esc(p.sheet)}" target="_blank" rel="noopener">Process sheet</a>`:''}</div>`;
 const spread=(p,i,v)=>{const S=p.spread,b=p.kind==='PDF'?'open PDF':p.kind==='Game'?'play':'visit site';return `<article class="pf sp" id="${p.id}"><div class="sp-page">
  <span class="sp-hd" aria-hidden="true"><span class="num">${i+1}</span>${esc(p.t)}, ${p.kind}</span>
  ${S.items.map(it=>`<a class="sp-it pf-cover" href="${esc(p.url)}" target="_blank" rel="noopener" data-b="${b}" style="--x:${it.x};--y:${it.y};--w:${it.w}${it.pos?`;--op:${it.pos}`:''}" aria-label="${esc(it.cap)}, ${esc(p.t)}: ${v} (opens in a new tab)">${ph('t4',it.ar,'',it.src,it.alt)}</a>`).join('')}
@@ -543,7 +550,7 @@ const spread=(p,i,v)=>{const S=p.spread,b=p.kind==='PDF'?'open PDF':p.kind==='Ga
 </div></article>`};
 document.getElementById('pflist').innerHTML=PF.map((p,i)=>{const v=p.cta||(p.kind==='PDF'?'Read the PDF':'Visit the website');const L=p.url?'a':'div';if(p.spread)return spread(p,i,v);return `<article class="pf${p.light?' light':''}" id="${p.id}">
  <${L} class="pf-cover${p.url?'':' nolink'}"${p.url?` href="${esc(p.url)}" target="_blank" rel="noopener" data-b="${p.kind==='PDF'?'open PDF':'visit site'}" aria-label="${esc(p.t)}: ${v} (opens in a new tab)"`:''}>${p.collage?xo({h:p.collage.h,img:{...p.collage.main,tone:p.tone,label:''},texts:[{t:p.tag,tx:2,ty:p.collage.ty,fs:8.2,r:-4}],extras:p.collage.ex}):xo({h:(p.hh||62)+10,img:{x:0,y:8,w:100,hh:p.hh||62,tone:p.tone,label:p.ph||'cover image 16:10'},texts:[{t:p.tag,tx:3,ty:p.light?2.2:3.5,fs:11,r:-4}]})}${p.collage&&p.collage.deco?p.collage.deco.map(d=>d.k==='clip'?`<svg class="dk-clip" style="left:${d.x}cqw;top:${d.y}cqw;rotate:${d.r}deg" aria-hidden="true"><use href="#clip"/></svg>`:d.k==='staple'?`<span class="dk-staple" style="left:${d.x}cqw;top:${d.y}cqw;rotate:${d.r}deg" aria-hidden="true"></span>`:`<span class="dk-note" style="left:${d.x}cqw;top:${d.y}cqw;rotate:${d.r}deg" aria-hidden="true">${esc(d.t)}</span><svg class="dk-arw" style="left:${d.ax}cqw;top:${d.ay}cqw;rotate:${d.a}deg" aria-hidden="true"><use href="#arrow"/></svg>`).join(''):''}<span class="fr" aria-hidden="true"${p.collage?` style="${p.collage.fr}"`:''}><span class="num">${i+1}</span><span class="lb">${p.kind}</span></span></${L}>
- <div class="pf-txt"><h3>${esc(p.t)}</h3><dl class="meta">${p.y?`<dt>Year</dt><dd>${p.y}</dd>`:''}<dt>Medium</dt><dd>${esc(p.m)}</dd><dt>Format</dt><dd>${p.kind}</dd></dl>${p.d.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}${p.list?`<ol class="pf-list">${p.list.map(l=>`<li><span>${esc(l[0])}</span><b>${esc(l[1])}</b><i>${esc(l[2])}</i></li>`).join('')}</ol>`:''}${p.url?`<a class="pf-cta" href="${esc(p.url)}" target="_blank" rel="noopener">${v}${ext}</a>`:`<span class="pf-cta soon" aria-disabled="true">${esc(p.soon||'Coming soon')}</span>`}</div>
+ <div class="pf-txt"><h3>${esc(p.t)}</h3><dl class="meta">${p.y?`<dt>Year</dt><dd>${p.y}</dd>`:''}<dt>Medium</dt><dd>${esc(p.m)}</dd><dt>Format</dt><dd>${p.kind}</dd></dl>${p.d.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}${p.list?`<ol class="pf-list">${p.list.map(l=>`<li><span>${esc(l[0])}</span><b>${esc(l[1])}</b><i>${esc(l[2])}</i></li>`).join('')}</ol>`:''}${p.url?`<div class="pf-ctas"><a class="pf-cta" href="${esc(p.url)}" target="_blank" rel="noopener">${v}${ext}</a>${p.sheet?`<a class="pf-sheet" href="${esc(p.sheet)}" target="_blank" rel="noopener">Process sheet</a>`:''}</div>`:`<span class="pf-cta soon" aria-disabled="true">${esc(p.soon||'Coming soon')}</span>`}</div>
 </article>`}).join('');
 document.getElementById('pfidx').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:RM0?'auto':'smooth'})});
 const bubble=document.getElementById('bubble');
