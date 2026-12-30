@@ -314,7 +314,6 @@ a{color:inherit}
 @media(min-width:760px){.wk{grid-column:var(--c);margin-top:var(--o)}}
 </style>
 <div class="wrap">
-  <nav class="subtabs" aria-label="Projects sections"><a href="#works" aria-current="page">Projects</a><a href="#play">For fun</a></nav>
   <div class="head">
     <h2>Projects<svg class="fl" style="position:static;display:inline-block;vertical-align:top;margin:6px 0 0 14px" aria-hidden="true"><use href="#flw"/></svg></h2>
     <p>Media art, film, 3D and design, all built on storytelling.</p>
@@ -324,49 +323,6 @@ a{color:inherit}
 </div>
 </section>
 
-<!-- FOR FUN -->
-<section class="view" id="v-play">
-<style>
-.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px;padding-block:20px 80px}
-.board .piece{padding-top:16px}
-.fz{display:block;border:1px solid var(--ink);background:var(--bg);overflow:hidden}
-.fz .ph{background:transparent}
-.fz.oval{border-radius:50%}
-.fz.oval .ph{aspect-ratio:4/5!important}
-.board .fw{font:italic 300 16px/1.2 "Inter Tight",sans-serif;color:var(--ink);letter-spacing:.01em}
-.board .fw.u{text-decoration:underline;text-underline-offset:3px}
-.board .fn{display:none}
-.flw{display:none}
-#v-play .wrap{position:relative}
-.board .ph img{filter:none}
-.fr-c{position:absolute;right:-18px;top:-14px;padding:24px 14px 8px;min-width:110px}
-.fr-w{width:100%;padding:28px 16px 12px}.fr-w .ph{width:100%}
-.mini{position:absolute;right:-14%;bottom:-16%;width:42%;z-index:3;rotate:4deg}
-.board .xo .xo-t{font-size:calc(var(--fs)*1cqw)}
-@media(max-width:899px){.piece .hand{white-space:normal}.fr-c{right:0}.mini{right:0;bottom:-10%;width:38%}.board .xo-t.out{max-width:none}}
-.tools{display:flex;gap:10px;flex-wrap:wrap}
-.tools button{font:inherit;font-weight:400;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
-.tools button:hover{border-color:var(--peri)}
-@media(min-width:900px){
-.board{display:block;position:relative;height:1820px;margin-top:40px}
-.board .piece{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:0deg}
-.board .fn{display:block}
-.flw{display:block}
-.board .hand{position:absolute;left:var(--nx,105%);top:var(--ny,30%);width:max-content;max-width:180px}
-.board .fn{position:absolute;right:-8px;top:-30px;font:300 15px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink)}
-.flw{display:block;position:absolute;width:26px;height:26px;color:var(--soft);pointer-events:none}
-}
-</style>
-<div class="wrap">
-  <nav class="subtabs" aria-label="Projects sections"><a href="#works">Projects</a><a href="#play" aria-current="page">For fun</a></nav>
-  <div class="head">
-    <h2>For fun<svg class="fl" style="position:static;display:inline-block;vertical-align:top;margin:6px 0 0 14px" aria-hidden="true"><use href="#flw"/></svg></h2>
-    <p>Illustration, posters, motion and 3D pieces I make for joy, friends and clubs.</p>
-  </div>
-  <div style="position:relative;height:0"><svg class="fl dk" style="left:34%;top:-40px" aria-hidden="true"><use href="#flw"/></svg><svg class="fl" style="left:60%;top:-30px" aria-hidden="true"><use href="#flw"/></svg></div>
-  <div class="idx" id="board"></div>
-</div>
-</section>
 
 <!-- ABOUT -->
 <section class="view" id="v-about">
@@ -530,26 +486,7 @@ WORKS.sort((a,b)=>(b.sy||b.y)-(a.sy||a.y));
 {const ORD=['pulse-of-the-waves','equals','angels-subject','so-so-sad','blanet','asap','xyz','teapot','neutron-hue','skrr','gom-in'];const rk=w=>{const k=ORD.indexOf(w.id);return k<0?ORD.length:k};WORKS.sort((a,b)=>rk(a)-rk(b))}
 {const P=[[1,7,0],[9,4,120],[2,5,-30],[8,5,60],[1,4,20],[6,7,-10],[1,6,30],[8,5,90],[2,4,-40],[7,6,40],[1,6,0],[8,5,70],[3,8,20]];
 WORKS.forEach((w,i)=>{let [st,sp,o]=P[i%P.length];const [a,b]=w.ar.split('/').map(Number);if(b>a)sp=Math.min(sp,4);w.c=`${st} / span ${sp}`;w.o=o+'px'})}
-const FUN=[
- 
- 
- 
- 
- 
- {id:'love-web',links:[['View the full project','https://alinaparkportfolio.framer.website/love-web']],note:'woven, slowly',x:'12%',y0:'480px',w:'24%',r:'3deg',nx:'2%',ny:'102%',t:'Love Web',tag:'slowly entangled',m:'3D modeling and line art',y:2024,cat:['3d','art'],tools:'Blender, Adobe Illustrator, Photoshop',img:'img/pj-love-web.jpg',alt:'Black and white composition of a woman seen from behind, wrapped in fine glowing threads, framed by panels of wireframe hearts and webs',ar:'575/498',
-  d:['Subtly woven, slowly entangled.','Emotions are thin and fragile. Once they knot, they refuse to loosen, trembling at even the slightest vibration. Perhaps this is how we come to be: gradually and deeply entangled with one another.']},
- {id:'fairy-thorn',note:'sculpted, strand by strand',x:'60%',y0:'520px',w:'26%',r:'-2deg',nx:'2%',ny:'102%',t:'Fairy Thorn',tag:'grown in vines',m:'3D modeling and sculpting',y:2025,cat:['3d'],tools:'Blender',img:'img/pj-fairy.jpg',alt:'Sculpted 3D bust of a fairy with long hair woven with vines and small butterfly wings, shown in the Blender viewport',ar:'670/498',
-  d:['A sculpted 3D character: a fairy with butterfly wings and vines growing through her hair.']},
- 
- {id:'benevolence-malevolence',links:[['View the full project','https://alinaparkportfolio.framer.website/yellow-black']],note:'lit from inside',x:'24%',y0:'960px',w:'26%',r:'-3deg',nx:'2%',ny:'102%',t:'Benevolence and Malevolence',tag:'light, fractured',m:'Multimedia installation',y:2023,cat:['art'],tools:'Self-dyed hanji paper, wood frames, LED, acrylic',img:'img/pj-benevolence.jpg',alt:'Layered panels of self-dyed yellow and black hanji paper with torn edges, lit from within by small LED lights',ar:'597/498',
-  d:['An exploration of good and evil coexisting within humanity, built from layered compositions of self-dyed Korean hanji paper with integrated LED light.','Torn edges and contrasting dark and luminous surfaces hold opposing forces together rather than apart. The light is never dominant or pure but filtered and fractured by darker layers, suggesting an unconscious desire to seek illumination even in complexity.','Hanji\'s translucency diffuses the light unevenly, emphasizing imperfection, vulnerability and transition: darkness and light continuously shape and define one another.']},
- {id:'warm-place',links:[['View the full project','https://alinaparkportfolio.framer.website/hanji']],note:'home, in paper',x:'68%',y0:'920px',w:'18%',r:'3deg',nx:'2%',ny:'102%',t:'A Warm Place to Return',tag:'home, glowing',m:'Multimedia painting',y:2023,cat:['art'],tools:'Korean hanji paper, starch glue, acrylic, watercolor, artificial leaves',img:'img/pj-warm-place.jpg',alt:'Relief painting in crumpled hanji paper of an apartment tower seen from below, with warm yellow windows and leafy branches in the foreground',ar:'478/617',
-  d:['Inspired by Don\'t Look Up, this work reimagines the place I would ultimately return to, my childhood home, as a quiet refuge from uncertainty. The apartment rises like a preserved memory, its warm windows holding family, care and belonging against the darkness and rigid city around it.','Korean hanji paper is layered, torn and sculpted into architecture and organic forms, so the image sits between painting and relief, as fragile and resilient as memory itself. The warm light inside suggests life quietly continuing, and home as an emotional anchor that stays steady while the world outside feels unstable.']},
- {id:'humanity-preserves',note:'keep the feeling',x:'8%',y0:'1400px',w:'26%',r:'-2deg',nx:'2%',ny:'102%',video:'vid/humanity.mp4',links:[],t:'humanity preserves.',tag:'keep the feeling',m:'Multimedia motion graphic',y:2023,cat:['motion','3d'],tools:'Cinema 4D, Adobe Photoshop, After Effects',img:'img/pj-humanity.jpg',alt:'A retro monitor showing a glowing heart-shaped Earth, with letter cubes spelling technology tumbling around it',ar:'1920/1080',c:'8 / span 5',o:'70px',
-  d:['As AI begins to evaluate and judge the value of people, we grow used to its convenience and accept its dominance instead of questioning it. The greater risk is not inaccurate output but excessive trust that lets technology override human judgment.','A short motion graphic made in After Effects and Cinema 4D, with a colorful orb inspired by Inside Out (2015) standing for our capacity for emotion. It argues that emotional awareness is what we most need to preserve in an era of rapid technological change.']},
- {id:'communication-technology',note:'posters that move',x:'56%',y0:'1440px',w:'26%',r:'2deg',nx:'2%',ny:'102%',video:'vid/comm.mp4',links:[],t:'Communication and Technology Trend',tag:'iHuman',m:'Motion graphic poster series',y:2023,cat:['motion'],tools:'Cinema 4D, Adobe Photoshop, Illustrator, After Effects',img:'img/pj-comm-tech.jpg',alt:'Animated poster with a vertical Korean-English title and an illustrated woman with headphones beside three retro pagers on a screen',ar:'1920/1080',c:'1 / span 6',o:'0px',fav:1,
-  d:['An animated poster series made in Cinema 4D and After Effects that follows the evolution of communication technology from the late nineteenth century into speculative futures. The themes are global, but the series is grounded in South Korea\'s technological pace, told through Korean typography and characters styled with the fashion of each era.','It moves from personal computing in the 1990s through early social platforms in the 2000s and the algorithmic culture of the 2010s. The final poster, iHuman, looks ahead to deeper dependence and an immersive, efficiency-driven, holographic way of living.']},
-];
+const FUN=[];
 const RM0=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blob='<svg class="bl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 70C10 50 30 22 52 26s34 18 28 40-48 26-60 4z" fill="currentColor"/></svg>';
@@ -623,7 +560,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 chips.querySelector('[data-k=personal]')?.click();
 
 /* for fun board */
-const board=document.getElementById('board');
+const board=document.getElementById('board')||document.createElement('div');
 const clipS=i=>`<svg class="clip" style="left:${20+i*9%50}%"><use href="#clip"/></svg>`;
 const hhOf=f=>{const [a,b]=f.ar.split('/').map(Number);return +(100*b/a).toFixed(2)};
 const catLb=f=>f.lb;
@@ -760,7 +697,7 @@ if(T3){
 /* routing */
 const views={home:'v-home',portfolio:'v-portfolio',works:'v-works',play:'v-play',about:'v-about'};
 function route(){
- let h=location.hash.slice(1)||'home',v=views[h],tab=h;
+ let h=location.hash.slice(1)||'home';if(h==='play')h='works';let v=views[h],tab=h;
  if(h.startsWith('w-')&&renderDetail(h.slice(2))){v='v-detail';tab=WORKS.some(w=>'w-'+w.id===h)?'works':'play'}
  else if(!v){v='v-home';tab='home'}
  if(v!=='v-detail')document.title=tab==='home'?'Alina Park':({portfolio:'Portfolio',works:'Projects',play:'For fun',about:'About'}[tab])+' · Alina Park';
