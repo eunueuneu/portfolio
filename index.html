@@ -502,7 +502,7 @@ const xo=o=>{const T=(t,i)=>`<span class="xo-t ${i?'in':'out'}" aria-hidden="tru
 const byId=id=>WORKS.find(w=>w.id===id)||FUN.find(w=>w.id===id);
 
 /* home map: frames over the main visual */
-const MAP=[['The Pulse of the Waves','','#w-pulse-of-the-waves','20%','13%','16%','t1','img/pj-pulse.jpg'],['ASAP','','#w-asap','60%','5%','15%','t2','img/pj-asap.jpg'],["Angel's Subject",'','#w-angels-subject','64%','39%','15%','t4','img/pj-angel.jpg'],['NO:DE Atelier','','#portfolio','19%','47%','16%','t2','img/node-atelier-wonder.jpg'],['Room Service','','#portfolio','57%','64%','15%','t1','img/rs-set.jpg']];
+const MAP=[['The Pulse of the Waves','','#w-pulse-of-the-waves','20%','13%','16%','t1','img/pj-pulse.jpg'],['ASAP','','#w-asap','60%','5%','15%','t2','img/pj-asap.jpg'],["Angel's Subject",'','#w-angels-subject','64%','39%','15%','t4','img/pj-angel.jpg'],['NO:DE Atelier','','#portfolio','19%','47%','16%','t2','img/node-atelier-wonder.jpg'],['Room Service','','#portfolio','57%','64%','15%','t1','img/rs-box.jpg']];
 document.getElementById('mapin').insertAdjacentHTML('beforeend',MAP.map(([lb,f,h,x,y,w,t,src],i)=>`<a class="fr mapw" href="${h}"${f?` data-f="${f.toLowerCase()}"`:''} style="--x:${x};--y:${y};--w:${w}"><span class="num">${i+1}</span>${ph(t,'16/9','',src,'')}<span class="lb">${lb}</span></a>`).join(''));
 document.getElementById('abxo').innerHTML=xo({h:118,img:{x:12,y:14,w:78,hh:98,tone:'t3',label:''},texts:[{t:'Alina',tx:0,ty:4,fs:30,r:-6},{t:'Park',tx:34,ty:86,fs:30,r:-6}]});
 document.querySelector('#abxo .xo-img .ph').insertAdjacentHTML('afterbegin','<img src="img/me.jpg" alt="Portrait of Alina Park" style="object-position:50% 40%">');
